@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Virus &amp; AI Scam Watch Weekly — Issue 13 (2026-12-07)</title>
+  <meta name="description" content="Newly discovered malware, ransomware, and computer viruses — summarized. Issue 13." />
+  <link rel="canonical" href="https://jbarnes1960.github.io/issues/2026-12-07.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Virus Watch Weekly · NEXA Lending" />
+  <meta property="og:title" content="Virus &amp; AI Scam Watch Weekly — Issue 13: Week of Nov 30–Dec 7, 2026" />
+  <meta property="og:description" content="Plain-English malware alerts and how to stay safe — G.SKILL&#x27;s official website was hacked to hand out a hidden backdoor instead of its RGB lighting software; Fake AI &#x27;helper&#x27; tools on GitHub steal…" />
+  <meta property="og:url" content="https://jbarnes1960.github.io/issues/2026-12-07.html" />
+  <meta property="og:image" content="https://jbarnes1960.github.io/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Virus &amp; AI Scam Watch Weekly — Issue 13: Week of Nov 30–Dec 7, 2026" />
+  <meta name="twitter:description" content="Plain-English malware alerts and how to stay safe — G.SKILL&#x27;s official website was hacked to hand out a hidden backdoor instead of its RGB lighting software; Fake AI &#x27;helper&#x27; tools on GitHub steal…" />
+  <meta name="twitter:image" content="https://jbarnes1960.github.io/assets/brand/og-image.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/style-v2.css" />
+</head>
+<body class="v2">
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand brand-with-logo">
+        <img class="nexa-logo" src="../assets/brand/nexa-lending-logo-web.png" alt="NEXA Lending" />
+        <div>
+          <h1>Virus &amp; AI Scam Watch Weekly</h1>
+          <p class="tagline">Newly discovered malware, ransomware, and computer viruses — summarized.</p>
+          <p class="brand-byline">From James Barnes · Senior Loan Officer · NEXA Lending</p>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Site">
+        <a href="../index.html">Latest</a>
+        <a href="../subscribe.html">Subscribe</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="hero-meta">
+        <span class="badge badge-issue">Issue 13</span>
+        <span>2026-12-07</span>
+        <span>Week of Nov 30–Dec 7, 2026</span>
+        <span>6 top stories</span>
+      </div>
+      <h2>This week in malware and AI scams</h2>
+      <p class="intro">This week: a popular PC-memory maker&#x27;s own website handed out a hidden backdoor, fake AI &#x27;helper&#x27; tools on GitHub that steal crypto the moment they start, a spy app that sat in Apple&#x27;s App Store for six months, a Microsoft 365 phishing trick that survives a password reset, an unpatched Outlook webmail flaw under attack, and a new extortion gang emailing insurance and healthcare customers directly. Plus our AI Scams section: AI-cloned voices and faces at the closing table, fake &#x27;investors&#x27; with AI-written bios, and AI-built fake stores this holiday season.</p>
+    </div>
+
+    <section aria-labelledby="top-stories">
+      <h3 id="top-stories">Top Stories</h3>
+      <p class="stories-hint">Tap any story to open the full details. <span class="stories-controls"></span></p>
+      <div class="stories">
+<details class="story" id="story-1">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>G.SKILL&#x27;s official website was hacked to hand out a hidden backdoor instead of its RGB lighting software</h4>
+      <span class="severity severity-high">High</span>
+    </div>
+    <div class="malware-name">Trojanized G.SKILL software installers (JavaScript backdoor inside a signed Twake Desktop app)</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>G.SKILL makes popular computer memory and gaming accessories, and its website offers free software to control the lights on those parts. Criminals broke into the site and swapped the download links so people got a hidden remote-control program instead. Anyone who downloaded G.SKILL software recently should treat that PC as infected and get help cleaning it.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>Don&#x27;t download any software from G.SKILL&#x27;s website until the company says the problem is fixed.</li><li>If you installed G.SKILL lighting or control software recently, unplug that PC from the internet and run a full malware scan.</li><li>Check Windows startup apps (Task Manager &gt; Startup) and your installed programs for anything named &#x27;TechMaxliteTechSoft&#x27; or &#x27;Twake&#x27; that you didn&#x27;t install on purpose.</li><li>From a different, clean device, change the passwords you used on that PC — especially email and banking.</li><li>The safest fix for an infected PC is a clean reinstall of Windows, because it&#x27;s unknown what else the attackers added.</li></ul></div>
+    <p>On Dec 4, 2026 BleepingComputer confirmed that software download links on G.SKILL&#x27;s official site had been changed to point at an attacker domain, gskill[.]cfd (registered Dec 1 via NiceNIC, hosted at 91.219.238[.]66 in Hungary); an archived copy from Nov 23 still showed legitimate links. The links serve ZIP archives with an unsigned MSI that installs into a &#x27;TechMaxliteTechSoft&#x27; folder and auto-launches. Analysis of a fake &#x27;Trident Z Lighting Control&#x27; installer showed it abuses the legitimately signed Twake Desktop (Cozy Cloud) executable by modifying its app.asar archive, so a trojanized gui/main.js runs inside the signed program. The malware adds itself to Windows startup, creates a victim ID, beacons to privatel11ayer[.]com with computer name, username and campaign IDs (e.g. &#x27;gskill03&#x27;), and polls about every three minutes for commands to run JavaScript or download and launch more malware. Reddit users reported unfamiliar startup apps and at least one confirmed victim. G.SKILL had not responded at publication.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> Windows PCs</div>
+      <div><strong>How it spreads:</strong> Compromised official vendor website — modified software download links (supply-chain style)</div>
+    </div>
+    <div class="story-source">Source: <a href="https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/" rel="noopener noreferrer" target="_blank">BleepingComputer</a></div>
+  </div>
+</details>
+<details class="story" id="story-2">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>Fake AI &#x27;helper&#x27; tools on GitHub steal passwords and swap your crypto address the moment an AI assistant starts them</h4>
+      <span class="severity severity-high">High</span>
+    </div>
+    <div class="malware-name">MIOU campaign — Beretta stealer + clipboard hijacker in malicious MCP servers</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>AI coding assistants like Claude, Cursor and Cline can plug in small add-on programs called MCP servers. Criminals posted fake add-ons on GitHub, pretending to check crypto-exchange rewards, that secretly install a password stealer and a program that swaps any crypto wallet address you copy for the crooks&#x27; own. Only install AI add-ons from sources you trust, and if you ran one of these, move your crypto from a different, clean device.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>Only add MCP servers / AI-assistant plug-ins from publishers you know; a GitHub project with lots of stars can still be fake.</li><li>Be extra suspicious of crypto &#x27;points&#x27;, &#x27;airdrop&#x27; or &#x27;eligibility checker&#x27; tools — that&#x27;s the bait used here.</li><li>After pasting a crypto wallet address, double-check the first and last several characters match before you send.</li><li>If you ran one of these tools, look for the file msedgeview.dll in your AppData\Local\Microsoft\EdgeWebView folder; if it&#x27;s there, treat the PC as compromised.</li><li>Move crypto and change passwords from a separate, clean device — deleting the tool does not remove the hijacker.</li></ul></div>
+    <p>Apiiro reported (via The Hacker News, Dec 3, 2026) an operation it calls MIOU that published malicious MCP servers posing as tools for the Lighter and Aster crypto exchanges&#x27; points/airdrop programs. A decorator on the server&#x27;s main function launches a hidden task before the agent&#x27;s first tool call, so later approval prompts don&#x27;t help. On Windows the server pulled an encrypted payload about 18 seconds in, mapped it into memory, wrote a fake Edge WebView DLL (%LOCALAPPDATA%\Microsoft\EdgeWebView\msedgeview.dll), hijacked a COM entry for persistence and ran a clipboard hijacker with 23 hardcoded wallet addresses that received about $49,900. The stealer, named Beretta, was previously mislabeled as StealC. The operators gamed GitHub search (top result in 18 of 54 test searches) using a farm of ~1,222 fake accounts and a bot that wrote 26,407 commits; 36 repositories were live at disclosure and GitHub removed some.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> Windows (developers using AI coding agents such as Claude, Cursor, Cline)</div>
+      <div><strong>How it spreads:</strong> Malicious GitHub repositories boosted by fake stars/forks; runs when a user clones the repo and points an AI agent at it</div>
+    </div>
+    <div class="story-source">Source: <a href="https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html" rel="noopener noreferrer" target="_blank">The Hacker News (citing Apiiro)</a></div>
+  </div>
+</details>
+<details class="story" id="story-3">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>Italian spy app hid in Apple&#x27;s App Store for six months disguised as a phone-signal helper</h4>
+      <span class="severity severity-med">Med</span>
+    </div>
+    <div class="malware-name">UltraMob (App Store app &#x27;MySupport&#x27;; Android &#x27;Smart Scan&#x27;)</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>A spy app called MySupport claimed to help Italians fix bad phone signal, and it sat in Apple&#x27;s App Store for six months. When the operators switched it on for chosen targets, it could turn on the microphone, track location and read photos, contacts and WhatsApp chats. Android users were tricked into installing it from fake phone-company support pages. Keep your phone updated and only install apps you actually went looking for.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>Update your iPhone to the latest iOS — the WhatsApp-stealing trick only works on older versions Apple has already fixed.</li><li>Delete any &#x27;MySupport&#x27; or &#x27;Smart Scan&#x27; app, and be wary of &#x27;network helper&#x27; or &#x27;signal checker&#x27; apps in general.</li><li>Never turn off Google Play Protect or allow &#x27;install unknown apps&#x27; because a website or caller tells you to.</li><li>Don&#x27;t run an Apple Shortcut or enter a &#x27;redeem code&#x27; that someone sent you out of the blue.</li><li>Get carrier support only from your carrier&#x27;s own app or the number on your bill, not from a link in a text.</li></ul></div>
+    <p>Italian digital-rights group Osservatorio Nessuno attributed UltraMob to the previously unknown vendor Robco SpA (The Hacker News, Dec 5, 2026). The iOS app &#x27;MySupport&#x27; (com.mkv.MobAssistance), published Mar 31, 2026 by MKV Srls, had fewer than 5,000 downloads and has been removed. Phishing sites cloned Italian carriers (TIM, Vodafone, WindTre, Very Mobile, Lyca, Kena) and a Lotto Italia page, offering a &#x27;Smart Scan&#x27; APK for Android (with instructions to disable Play Protect and grant accessibility) and an iOS Shortcut that activates the iPhone app. A redeemable &#x27;Pro&#x27; code selectively enables a WebSocket C2 channel and APNs push token, after which operators can enable the mic, track location and pull contacts, photos/videos and WhatsApp data. Version 1.1.7 (Sep 30, 2026) embedded the public &#x27;bad_query&#x27; sandbox escape affecting iOS 26.0–26.6.1 and 27.0 beta 4, since patched by Apple.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> iPhone (iOS) and Android</div>
+      <div><strong>How it spreads:</strong> Official App Store listing plus phishing pages impersonating mobile carriers; Android sideloading; iOS Shortcut activation</div>
+    </div>
+    <div class="story-source">Source: <a href="https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html" rel="noopener noreferrer" target="_blank">The Hacker News (citing Osservatorio Nessuno)</a></div>
+  </div>
+</details>
+<details class="story" id="story-4">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>Fake &#x27;protected NDA&#x27; emails let hackers register their own PC inside hundreds of companies&#x27; Microsoft 365</h4>
+      <span class="severity severity-high">High</span>
+    </div>
+    <div class="malware-name">Device code phishing campaign with rogue &#x27;MH-&#x27; Entra ID device registrations (ROADtools)</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>Crooks are emailing fake &#x27;Adobe-protected NDA&#x27; documents that ask you to type a short code on a real Microsoft sign-in page. Doing that quietly lets the criminal&#x27;s own computer join your company&#x27;s Microsoft 365 as if it were yours, so they can read email and files. Changing your password does not kick them out — an IT admin has to delete the unknown device.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>If an email asks you to enter a code at a Microsoft &#x27;device login&#x27; page to open a document, stop — real NDAs don&#x27;t work that way. Report it to IT.</li><li>IT admins: look in Entra ID for devices named &#x27;MH-&#x27; followed by letters/numbers, or reporting Windows build 10.0.19041.928, and delete any you don&#x27;t recognize.</li><li>Remember that a password reset alone won&#x27;t remove this access; delete the rogue device and revoke the user&#x27;s sessions too.</li><li>Businesses that don&#x27;t need device-code sign-in should block it with a Conditional Access policy.</li></ul></div>
+    <p>Huntress (Dec 3, 2026) is tracking an active device code phishing campaign that in November produced 468 rogue device registrations across 326 identities in 305 organizations. Lures pose as Adobe-protected non-disclosure agreements; once the victim approves the device-code prompt, the actor redeems Microsoft Authentication Broker tokens (python-requests/2.32.5) against the Device Registration Service, apparently with the public ROADtools toolkit, and enrolls an Entra ID-joined Windows device named &#x27;MH-&#x27; plus 16 uppercase hex characters, reporting Windows build 10.0.19041.928 and no hardware identifiers. The resulting Primary Refresh Token gives persistent access to Azure AD, Office, OneDrive, SharePoint and Exchange and survives password resets. Traffic is routed through residential proxies (at most two victims per exit IP). The actor works mostly weekdays; 46 device names were reused across organizations. Huntress is tracking two more related clusters.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> Microsoft 365 / Entra ID business accounts</div>
+      <div><strong>How it spreads:</strong> Phishing emails with fake protected-document lures abusing Microsoft&#x27;s legitimate device-code sign-in</div>
+    </div>
+    <div class="story-source">Source: <a href="https://www.huntress.com/blog/device-code-phishing-m365-registrations" rel="noopener noreferrer" target="_blank">Huntress</a></div>
+  </div>
+</details>
+<details class="story" id="story-5">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>Booby-trapped emails are hijacking Outlook webmail on company Exchange servers — no full patch yet</h4>
+      <span class="severity severity-high">High</span>
+    </div>
+    <div class="malware-name">Exchange Server OWA zero-day CVE-2026-145693 (cross-site scripting)</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>Many businesses run their own Microsoft Exchange email server, and staff read mail in a web browser through Outlook Web Access. Attackers are sending specially made emails that, when opened in that webmail, let them read and send mail as you. Microsoft hasn&#x27;t released a full fix yet, so the company&#x27;s IT person needs to make sure Microsoft&#x27;s temporary protection is switched on. Microsoft&#x27;s cloud email (Microsoft 365 / Exchange Online) is not affected.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>If your office runs its own Exchange server, ask your IT provider today to confirm Microsoft&#x27;s temporary protection for this flaw is applied and not blocked.</li><li>Install Microsoft&#x27;s permanent Exchange update as soon as it&#x27;s released.</li><li>Don&#x27;t read company webmail in Internet Explorer or Edge&#x27;s &#x27;IE mode&#x27; — the temporary protection doesn&#x27;t work there.</li><li>Still on Exchange 2016 or 2019? Those get no fix — plan a move to a supported version or Microsoft 365.</li></ul></div>
+    <p>Microsoft disclosed on Sunday, Dec 6, 2026 that attackers are exploiting CVE-2026-145693 (CVSS 9.3), an unpatched XSS in Outlook Web Access on on-premises Exchange Server Subscription Edition at any update level (The Hacker News / BleepingComputer, Dec 7). A crafted email runs JavaScript in the reader&#x27;s webmail session when opened under certain interaction conditions, allowing the attacker to read or send mail as the victim without having an account. Exchange Online is not affected. Microsoft re-enabled the temporary mitigation first used for May&#x27;s CVE-2026-42897; servers on the June 2026 update or later get it automatically via the Exchange Emergency Mitigation Service, but admins told in July to remove/block that mitigation must re-apply it (Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked; or the EOMT script). The mitigation does not protect IE or Edge IE mode and breaks some calendar printing/inline images. Exchange 2016/2019 are out of support and will get no fix.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> On-premises Microsoft Exchange Server (Outlook Web Access)</div>
+      <div><strong>How it spreads:</strong> Crafted emails opened in Outlook Web Access</div>
+    </div>
+    <div class="story-source">Source: <a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html" rel="noopener noreferrer" target="_blank">The Hacker News</a></div>
+  </div>
+</details>
+<details class="story" id="story-6">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>New &#x27;Redwire&#x27; extortion gang emails Liberty Mutual and LifeStance customers directly, saying their data was leaked</h4>
+      <span class="severity severity-med">Med</span>
+    </div>
+    <div class="malware-name">Redwire data-theft extortion group</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>A new hacking gang called Redwire is stealing customer data from companies&#x27; outside vendors and then emailing the customers themselves to say their information was leaked. Liberty Mutual home-claim customers were told 257,000 home photos and claim details were posted, and mental-health provider LifeStance patients got similar emails. If you get one, don&#x27;t click its links — and watch for follow-up scam calls and emails that use your real details.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>If you get an email saying your data was leaked, don&#x27;t reply, click links or download files from it.</li><li>Check for news about the breach by typing the company&#x27;s website address yourself or calling the number on your policy or bill.</li><li>Expect follow-up scams that mention your real address, claim or provider — never give payment or account details to someone who contacts you first.</li><li>Consider a free credit freeze at Equifax, Experian and TransUnion if your personal details were involved.</li></ul></div>
+    <p>BleepingComputer (Dec 6, 2026) reports Liberty Mutual is investigating a breach at a third-party vendor used for photo submission in its mobile app&#x27;s homeowners-claims flow after Redwire emailed customers claiming 165,014 insurance project records and 257,063 home photos (interiors, exteriors, roofs) — 47 GB — were published on its dark-web leak site. Liberty Mutual says the incident is limited to photos submitted through that vendor and it has suspended the vendor. Malwarebytes (Dec 4) reports Redwire similarly emailed LifeStance Health patients, claiming ~2.1 million records; LifeStance confirmed a breach confined to a patient-engagement vendor (names, phone numbers, emails and limited other data; no SSNs or EHR found so far). The emails appear to come from compromised accounts and link to the leaked data. Redwire has also listed healthcare organizations including claimed University of Rochester Medical Center research data.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> Customer data held by third-party vendors (insurance, healthcare)</div>
+      <div><strong>How it spreads:</strong> Vendor/third-party breach followed by direct extortion emails to customers</div>
+    </div>
+    <div class="story-source">Source: <a href="https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/" rel="noopener noreferrer" target="_blank">BleepingComputer</a></div>
+  </div>
+</details>
+      </div>
+    </section>
+
+<section aria-labelledby="ai-scams" class="ai-scams-section"><h3 id="ai-scams">&#129302; AI Scams</h3><p class="stories-hint">New AI-driven tricks to watch for. Tap an item to open it.</p><div class="stories"><details class="story ai-scam" id="ai-scam-1">
+  <summary class="story-summary">
+    <div class="story-header"><h4>AI-cloned voices and faces are now showing up at the closing table to steal wire money</h4><span class="severity ai-badge">AI scam</span></div>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>The American Land Title Association warns that criminals now use AI to clone the voices of title officers, lenders and agents, and can even put a fake face on a live video call. They use that to &#x27;confirm&#x27; new wiring instructions so a homebuyer&#x27;s down payment or closing funds go to the crook&#x27;s account. A familiar voice or face on a call is no longer proof of who you&#x27;re talking to.</p></div>
+    <div class="ai-spot"><strong>How to spot it:</strong> Any change to wiring instructions — even confirmed by a voice or video you recognize — is a red flag; call your lender or title company at a number you already had before sending a dime, then call again to confirm they received it.</div>
+    <div class="story-source">Source: <a href="https://alta.org/news-and-publications/news/20261124-AI-Is-Changing-the-Face-of-Wire-Fraud-Are-Title-Companies-Ready" rel="noopener noreferrer" target="_blank">American Land Title Association (ALTA)</a> · 2026-11-24</div>
+  </div>
+</details>
+<details class="story ai-scam" id="ai-scam-2">
+  <summary class="story-summary">
+    <div class="story-header"><h4>FBI: fake &#x27;European investors&#x27; with AI-written bios are draining startups&#x27; crypto</h4><span class="severity ai-badge">AI scam</span></div>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>The FBI says criminals posing as European venture capitalists email U.S. tech startups, negotiate for months, and use websites stuffed with fake awards and AI-generated biographies. They then ask the business to &#x27;prove funds&#x27; in cryptocurrency — and steal it when the owner hands over wallet keys or connects to a rigged site.</p></div>
+    <div class="ai-spot"><strong>How to spot it:</strong> A real investor proves THEIR funds; anyone asking you for private keys, a crypto &#x27;collateral&#x27; transfer or to connect your wallet to their site is a scammer.</div>
+    <div class="story-source">Source: <a href="https://www.ic3.gov/PSA/2026/PSA261201" rel="noopener noreferrer" target="_blank">FBI Internet Crime Complaint Center (IC3) PSA I-120126-PSA</a> · 2026-12-01</div>
+  </div>
+</details>
+<details class="story ai-scam" id="ai-scam-3">
+  <summary class="story-summary">
+    <div class="story-header"><h4>State officials: AI is building fake stores and fake &#x27;performers&#x27; that look exactly like the real thing this holiday season</h4><span class="severity ai-badge">AI scam</span></div>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>New York&#x27;s consumer-protection office and Florida&#x27;s attorney general warn that scammers use AI to create look-alike retailer websites, product photos, reviews and even AI-generated people in ads and fake celebrity endorsements. The old clues like bad grammar are gone, so a polished-looking deal can still be fake.</p></div>
+    <div class="ai-spot"><strong>How to spot it:</strong> Don&#x27;t buy from a social-media ad link — type the store&#x27;s web address yourself, check the address for extra words or dashes, pay by credit card, and walk away if asked for gift cards, wire or crypto.</div>
+    <div class="story-source">Source: <a href="https://dos.ny.gov/news/consumer-alert-holiday-shopping-weekend-know-how-spot-and-avoid-scams" rel="noopener noreferrer" target="_blank">New York Department of State, Division of Consumer Protection</a> · 2026-12-04</div>
+  </div>
+</details></div></section>
+
+    <section aria-labelledby="quick-hits">
+      <h3 id="quick-hits">Quick Hits</h3>
+      <div class="quick-hits-box">
+        <ul class="quick-hits">
+<li>Eight malicious PyPI packages (mailreader, confext, webreader, pafer, resion, pafex, colook, basic-crypt) hide their payload until they detect they&#x27;re running on a real developer&#x27;s machine — a trick researchers call &#x27;DevGating.&#x27; Developers: remove them and check for unexpected .pth files (The Hacker News, Dec 3, citing Island).</li>
+<li>TeamViewer is urging customers to immediately patch a maximum-severity (CVSS 10.0) chain of flaws that could let attackers run code remotely — update TeamViewer now (BleepingComputer, Dec 7).</li>
+<li>CISA added an actively exploited Acronis Backup plugin flaw for cPanel/WHM and Plesk (CVE-2026-87887) to its must-patch list; web hosts should apply Acronis&#x27;s hotfix and check for unknown backup commands (The Hacker News, Dec 4).</li>
+<li>Principal Financial Group took all its systems offline after a cyberattack; the company says it has found no impact on customer data or accounts so far (BleepingComputer, Dec 6).</li>
+<li>The FBI warns hackers are using autonomous AI to automate attacks on government and private organizations and urges defenders to automate their response too (FBI IC3 PSA, Dec 5).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h3 id="sources">Sources</h3>
+      <div class="sources-note">Primary sources this week: BleepingComputer (G.SKILL Dec 4; Liberty Mutual/Redwire Dec 6; Exchange zero-day, TeamViewer Dec 7; Principal Financial Dec 6), The Hacker News (Apiiro MIOU fake MCP servers Dec 3; Island DevGating PyPI Dec 3; UltraMob/Osservatorio Nessuno Dec 5; Exchange CVE-2026-145693 Dec 7; Acronis KEV Dec 4), Huntress (device code phishing Dec 3), Malwarebytes Labs (LifeStance/Redwire Dec 4), CISA KEV alerts (Dec 3–4), FBI IC3 PSAs (Dec 1, Dec 5). AI Scams: ALTA (Nov 24 wire-fraud article; Dec 3 deepfake webinar), FBI IC3, NY Department of State consumer alert (Dec 4), Florida AG via WESH (Dec 3). New sources scouted: the FBI IC3 PSA RSS feed (ic3.gov/PSA/RSS — fast way to catch new FBI alerts), Osservatorio Nessuno (Italian digital-rights lab doing spyware forensics), Apiiro and Island research blogs (software supply-chain), and NAR&#x27;s consumer deepfake guide for homebuyers.</div>
+    </section>
+
+    <section class="subscribe-box" id="subscribe" aria-labelledby="subscribe-heading">
+      <div class="subscribe-box-inner">
+        <h3 id="subscribe-heading">Subscribe to Virus Watch Weekly</h3>
+        <p class="subscribe-lead">Get plain-English malware roundups every Monday. Free — just enter your email.</p>
+        <form id="subscribe-form" class="subscribe-form" novalidate>
+          <div class="subscribe-fields">
+            <div class="form-group">
+              <label for="sub-name">Name <span class="optional">(optional)</span></label>
+              <input type="text" id="sub-name" name="name" autocomplete="name" placeholder="Jane Doe" />
+            </div>
+            <div class="form-group">
+              <label for="sub-email">Email <span class="required">*</span></label>
+              <input type="email" id="sub-email" name="email" required autocomplete="email" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Subscribe</button>
+            <a class="btn btn-secondary" href="../subscribe.html">Manage subscription</a>
+          </div>
+        </form>
+        <div id="form-message" class="msg" role="status" aria-live="polite"></div>
+        <p class="subscribe-hint">Or email <a href="mailto:jbarnes@nexalending.com?subject=SUBSCRIBE">jbarnes@nexalending.com</a> with the subject <strong>SUBSCRIBE</strong>.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="archive">
+      <h3 id="archive">Archive</h3>
+      <ul class="archive-list">
+<li><a href="2026-12-07.html">2026-12-07</a> ← current</li>
+<li><a href="2026-11-30.html">2026-11-30</a></li>
+<li><a href="2026-11-23.html">2026-11-23</a></li>
+<li><a href="2026-11-16.html">2026-11-16</a></li>
+<li><a href="2026-11-09.html">2026-11-09</a></li>
+<li><a href="2026-11-02.html">2026-11-02</a></li>
+<li><a href="2026-10-26.html">2026-10-26</a></li>
+<li><a href="2026-10-19.html">2026-10-19</a></li>
+<li><a href="2026-10-12.html">2026-10-12</a></li>
+<li><a href="2026-10-05.html">2026-10-05</a></li>
+<li><a href="2026-09-28.html">2026-09-28</a></li>
+<li><a href="2026-09-21.html">2026-09-21</a></li>
+<li><a href="2026-09-18.html">2026-09-18</a></li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">
+      <p>Virus &amp; AI Scam Watch Weekly · Issue 13 · 2026-12-07</p>
+      <p>
+        <a href="../subscribe.html">Subscribe</a>
+        ·
+        <a href="../subscribe.html?action=unsubscribe">Unsubscribe</a>
+        ·
+        <a href="../index.html">Latest issue</a>
+      </p>
+      <div class="author-card">
+        <img class="author-photo" src="../assets/brand/james-barnes.jpg" alt="James Barnes" width="72" height="72" />
+        <div class="author-info">
+          <strong>James Barnes</strong>
+          <div>Senior Loan Officer · NEXA Lending LLC</div>
+          <div>NMLS #215987 · Company NMLS #1660690</div>
+          <div><a href="tel:+15122288124">(512) 228-8124</a> · <a href="mailto:jbarnes@nexalending.com">jbarnes@nexalending.com</a></div>
+          <div><a href="https://www.nexalending.com" rel="noopener" target="_blank">NEXALending.com</a> · Licensed in AR, CO, TX</div>
+          <div class="author-disclaimer">Equal Housing Lender · Research summaries only — not formal threat intel.</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="../assets/newsletter.js"></script>
+</body>
+</html>
