@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Virus Watch Weekly — Issue 14 (2026-12-14)</title>
+  <meta name="description" content="Newly discovered malware, ransomware, and computer viruses — summarized. Issue 14." />
+  <link rel="canonical" href="https://jbarnes1960.github.io/issues/2026-12-14.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Virus Watch Weekly · NEXA Lending" />
+  <meta property="og:title" content="Virus Watch Weekly — Issue 14: Week of Dec 7–14, 2026" />
+  <meta property="og:description" content="Plain-English malware alerts and how to stay safe — Some official Mailbird Next installers and in-app updates for Windows carried hidden malware; New Mac spy program &#x27;LawfulRAT&#x27; poses as TradingView…" />
+  <meta property="og:url" content="https://jbarnes1960.github.io/issues/2026-12-14.html" />
+  <meta property="og:image" content="https://jbarnes1960.github.io/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Virus Watch Weekly — Issue 14: Week of Dec 7–14, 2026" />
+  <meta name="twitter:description" content="Plain-English malware alerts and how to stay safe — Some official Mailbird Next installers and in-app updates for Windows carried hidden malware; New Mac spy program &#x27;LawfulRAT&#x27; poses as TradingView…" />
+  <meta name="twitter:image" content="https://jbarnes1960.github.io/assets/brand/og-image.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/style-v2.css" />
+</head>
+<body class="v2">
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand brand-with-logo">
+        <img class="nexa-logo" src="../assets/brand/nexa-lending-logo-web.png" alt="NEXA Lending" />
+        <div>
+          <h1>Virus Watch Weekly</h1>
+          <p class="tagline">Newly discovered malware, ransomware, and computer viruses — summarized.</p>
+          <p class="brand-byline">From James Barnes · Senior Loan Officer · NEXA Lending</p>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Site">
+        <a href="../index.html">Latest</a>
+        <a href="../subscribe.html">Subscribe</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="hero-meta">
+        <span class="badge badge-issue">Issue 14</span>
+        <span>2026-12-14</span>
+        <span>Week of Dec 7–14, 2026</span>
+        <span>6 top stories</span>
+      </div>
+      <h2>This week in malware</h2>
+      <p class="intro">This week: a popular Windows email app&#x27;s own installer and updates were tampered with, a new Mac spy program that secretly uses your signed-in browser on a hidden screen, more than 3,500 fake GitHub download pages handing out a password stealer, a music-making program that could be hijacked by a shared project file, a fast new ransomware gang that switches off antivirus first, and Microsoft&#x27;s biggest monthly security update ever. The simple theme: update what you have, and download only from official sources.</p>
+    </div>
+
+    <section aria-labelledby="top-stories">
+      <h3 id="top-stories">Top Stories</h3>
+      <p class="stories-hint">Tap any story to open the full details. <span class="stories-controls"></span></p>
+      <div class="stories">
+<details class="story" id="story-1">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>Some official Mailbird Next installers and in-app updates for Windows carried hidden malware</h4>
+      <span class="severity severity-high">High</span>
+    </div>
+    <div class="malware-name">Tampered Mailbird Next 4.38.2 (64-bit Windows) installers and updates — unnamed broad-access malware</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>Mailbird is an email program for Windows and Mac. The company says some copies of its new &#x27;Mailbird Next&#x27; app for Windows, including automatic updates, were secretly altered to include a program that could give a criminal a way into the computer. If you use Mailbird Next on Windows, update it right away: the new version checks for the malware, warns you, and removes it.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>If you use Mailbird Next on Windows, update to version 4.39.1 or later now and watch for a security alert inside the app.</li><li>Update your antivirus and run a full scan — and don&#x27;t turn protection off or click past Windows security warnings.</li><li>If the update found malware, change your email and other important passwords from a different, trusted device and turn on two-step login (MFA).</li><li>Mailbird recommends reinstalling Windows from trusted media on any computer where the malware was found, even after it&#x27;s removed.</li><li>Mailbird on Mac and phones was not affected, per the company.</li></ul></div>
+    <p>Mailbird said over the weekend (reported by The Hacker News on Dec 14, 2026) that some official 64-bit Windows installers and in-app updates for Mailbird Next version 4.38.2, released Nov 19, were modified to include malware. Genuine and tampered packages share the same version number, so having 4.38.2 doesn&#x27;t by itself mean infection. The company reverse-engineered the payload and described it as &#x27;broad access malware&#x27; not specifically targeting Mailbird email data; it cannot confirm whether access was used on any individual computer. Version 4.39.1, flagged as an important security update, detects the malware, shows an in-app security alert, and removes it. Mac and mobile were not affected; a limited number of users were impacted and notified. Mailbird removed the affected downloads and asked Cloudflare and DNS providers to block the malware infrastructure, but has not said how the tampering occurred.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> Windows PCs (Mailbird Next 64-bit, version 4.38.2)</div>
+      <div><strong>How it spreads:</strong> Tampered official installers and in-app updates (supply-chain compromise)</div>
+    </div>
+    <div class="story-source">Source: <a href="https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html" rel="noopener noreferrer" target="_blank">The Hacker News (citing Mailbird&#x27;s security notice)</a></div>
+  </div>
+</details>
+<details class="story" id="story-2">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>New Mac spy program &#x27;LawfulRAT&#x27; poses as TradingView and secretly uses your signed-in browser on a hidden screen</h4>
+      <span class="severity severity-high">High</span>
+    </div>
+    <div class="malware-name">LawfulRAT (Rust-based macOS remote-access Trojan and infostealer)</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>This is a Mac program that pretends to be the TradingView stock-charting app. Once installed, it steals saved passwords, crypto wallets and messages, and it can open your already-logged-in web browser on an invisible screen, so the criminal can use your accounts without your password while your screen shows nothing. You would only get it by downloading a fake installer and clicking &#x27;Open Anyway&#x27; in your Mac&#x27;s security settings.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>Download Mac apps only from the Mac App Store or the company&#x27;s official website — never from ads or YouTube links.</li><li>Treat a surprise need to click &#x27;Open Anyway&#x27; in Privacy &amp; Security as a red flag and stop.</li><li>Never type your Mac password into a pop-up you didn&#x27;t expect, and never type a crypto wallet recovery phrase into any app or website.</li><li>If you installed a &#x27;TradingView&#x27; or &#x27;SystemInstall&#x27; app from a non-official source, disconnect from the internet, run a reputable Mac malware scan, and change important passwords from another device.</li><li>Turn on two-step login (MFA) for email, banking and investment accounts.</li></ul></div>
+    <p>Malwarebytes (Dec 10, 2026), summarizing Jamf Threat Labs research, described LawfulRAT, a universal (Intel + Apple silicon) Rust binary delivered in a 3.2 MB disk image containing &#x27;SystemInstall[.]app&#x27; with the TradingView logo. It is unsigned and not notarized, so Gatekeeper blocks it until the victim chooses &#x27;Open Anyway&#x27; in Privacy &amp; Security. It persists via a LaunchAgent, a ~/.zshrc line, global Git hooks, and a repair LaunchAgent every five minutes. It steals browser logins, cookies and cards, Keychain and password-manager data (1Password, Bitwarden, KeePassXC), 12+ crypto wallets, Telegram/Signal/Discord, Notes and Messages, plus developer secrets (SSH, AWS, .env). Operators can keylog, take screenshots, webcam and mic captures, swap copied crypto addresses, and show fake password or seed-phrase prompts. Its hallmark is a hidden 1920x1080 &#x27;HVNC Display&#x27; created via Apple&#x27;s private CGVirtualDisplay API, where it runs a copy of the victim&#x27;s browser profile controlled through the Chrome DevTools Protocol. Delivery is unconfirmed; a similar fake TradingView installer was promoted by YouTube ads in August 2026.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> macOS (Intel and Apple silicon)</div>
+      <div><strong>How it spreads:</strong> Fake TradingView installer (disk image); victim must bypass Gatekeeper with &#x27;Open Anyway&#x27;</div>
+    </div>
+    <div class="story-source">Source: <a href="https://www.malwarebytes.com/blog/threat-intel/2026/12/new-mac-malware-hides-your-browser-from-you-while-hackers-use-it" rel="noopener noreferrer" target="_blank">Malwarebytes (citing Jamf Threat Labs)</a></div>
+  </div>
+</details>
+<details class="story" id="story-3">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>Over 3,500 fake GitHub download pages for game cheats, cracked software and AI tools spread the &#x27;Mops&#x27; password stealer</h4>
+      <span class="severity severity-med">Med</span>
+    </div>
+    <div class="malware-name">Mops Stealer (Windows infostealer) via GitHub Pages lures</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>GitHub is a trusted website where programmers share code, so criminals made thousands of fake project pages there offering free game cheats, Roblox scripts, cracked software and AI tools. The download is a password-protected zip with a &#x27;setup&#x27; program that steals saved passwords, crypto wallets, gaming and chat accounts. Free &#x27;cracked&#x27; or cheat downloads are a common way families and small offices get infected — avoid them.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>Don&#x27;t download game cheats, &#x27;cracked&#x27; software or free &#x27;keyless&#x27; scripts — they are a top way password stealers spread.</li><li>Be extra suspicious of any download that comes as a password-protected zip with the password printed on the page.</li><li>A GitHub link with lots of stars isn&#x27;t proof it&#x27;s safe — get software from the official publisher&#x27;s site or app store.</li><li>Talk to kids and teens who play Roblox about not downloading scripts or tools from links.</li><li>If someone ran one of these, scan the PC and change saved passwords from another device, starting with email.</li></ul></div>
+    <p>Socket Threat Research (Dec 7, 2026) mapped more than 3,500 malicious repositories across 350+ GitHub accounts distributing Mops Stealer, a relatively new infostealer that targets browsers, crypto wallets, gaming services, chat clients, AI providers, and VPN/server passwords. Most accounts were created in batches June–September 2026, then nearly all repositories appeared within a 22-hour window on Nov 24–25, forking each other 3,400+ times, gaining up to 206 stars in a day, and auto-committing hourly to look active. Each repo&#x27;s GitHub Pages site hides XOR-encrypted text decoded in the browser and links to a ~5 MB password-protected ZIP (password &#x27;2026&#x27;) holding a &#x27;_Setup_x64.exe&#x27;. Lures included Roblox/Blox Fruits scripts, game cheats, cracked software, local AI tools, emulators and crypto trading bots, often localized to Turkish, Polish, German and Brazilian Portuguese. Some older accounts appear compromised.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> Windows PCs</div>
+      <div><strong>How it spreads:</strong> Fake GitHub repositories and GitHub Pages download sites (game cheats, cracks, AI tools); password-protected ZIP files</div>
+    </div>
+    <div class="story-source">Source: <a href="https://socket.dev/blog/github-mops-stealer" rel="noopener noreferrer" target="_blank">Socket</a></div>
+  </div>
+</details>
+<details class="story" id="story-4">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>FL Studio urges every user to update after a flaw let a booby-trapped music project file take over the computer</h4>
+      <span class="severity severity-med">Med</span>
+    </div>
+    <div class="malware-name">FL Studio project-file code execution flaw (shared image parser; fixed in FL Studio 2026.2)</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>FL Studio is a popular program for making music. Its maker found that simply opening a specially made project file (a .flp or .zip that musicians often swap online) could let a criminal run their own program on the computer. They&#x27;re emailing users to update to version 2026.2, and anyone who makes music, or has a teen who does, should update.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>Update FL Studio to version 2026.2 or later — it&#x27;s free for licensed and trial users.</li><li>Until you update, don&#x27;t open FL Studio project files (.flp) or project zips from strangers, Discord servers or forums.</li><li>Get the update only from Image-Line&#x27;s official site or the app&#x27;s own updater, not third-party download sites.</li><li>If you have a young producer at home, make sure their copy is updated too.</li></ul></div>
+    <p>BleepingComputer (Dec 11, 2026) reported that Image-Line is emailing users about an &#x27;important security fix&#x27; in FL Studio 2026.2 for a code execution flaw present in every version from FruityLoops 2.7 through FL Studio 2026.1, on Windows and macOS. The bug lives in a shared bitmap parser used by FL Studio and plugins such as BeepMap and Harmor; a crafted .flp project or .zip project archive using that parser can run arbitrary code when opened. Image-Line said it had never seen a malicious third-party project file &#x27;until late 2026&#x27;; BleepingComputer has not confirmed in-the-wild exploitation. The flaw was found with AI-assisted analysis. The update is free for licensed and trial users, and Image-Line has stopped distributing installers for all versions before 2026.2.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> Windows and macOS (FL Studio and some Image-Line plugins)</div>
+      <div><strong>How it spreads:</strong> Malicious FL Studio project files (.flp) or project archives (.zip) shared online</div>
+    </div>
+    <div class="story-source">Source: <a href="https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/" rel="noopener noreferrer" target="_blank">BleepingComputer</a></div>
+  </div>
+</details>
+<details class="story" id="story-5">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>New &#x27;Emperador&#x27; ransomware gang switches off antivirus from 30 vendors before locking files</h4>
+      <span class="severity severity-high">High</span>
+    </div>
+    <div class="malware-name">Emperador ransomware with SystemKiller security-disabling tool</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>Ransomware is a program that locks up a company&#x27;s files and demands money to unlock them. A newer gang called Emperador brings a tool that shuts off almost every well-known antivirus product before it strikes, then encrypts files and threatens to leak stolen data. It has listed 63 victims since August, and in one case it hopped from a financial company to a sister company in the same group.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>Keep at least one backup copy offline or in a separate account the main network can&#x27;t reach — this gang deletes normal backups.</li><li>Turn on two-step login (MFA) for email, remote access and admin accounts.</li><li>If you share IT systems with a sister or partner company, make sure a break-in at one can&#x27;t easily spread to the other.</li><li>Ask your IT provider whether your security software is set to alert someone if it suddenly gets switched off.</li><li>Have a ransomware plan with your IT provider&#x27;s phone number written down before you need it.</li></ul></div>
+    <p>BleepingComputer (Dec 9, 2026), reporting Symantec Threat Hunter research, said Emperador (operated by a group Symantec tracks as Imperialis) has been active since at least August 2026 with 63 victims on its leak site. Its SystemKiller tool is a modified DefenderKiller that abuses a legitimate Microsoft-signed kernel driver (KSLDriver.sys) in a Bring-Your-Own-Vulnerable-Driver attack to terminate security processes every five seconds; its list of 1,210 hashed process names includes products from at least 30 vendors (Microsoft, CrowdStrike, SentinelOne, Sophos, ESET, Kaspersky, McAfee, Trend Micro, Bitdefender). The Rust encryptor (Windows and Linux) uses ChaCha20, disables backups, shadow copies, Safe Mode, Task Manager and Registry Editor, kills database/backup/Exchange services and encrypts network shares. Ransom is demanded in Bitcoin or Monero. In one incident the group breached a financial services firm and pivoted to a high-tech manufacturer in the same corporate group. Symantec saw signs of AI-assisted scripting.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> Windows and Linux (business networks)</div>
+      <div><strong>How it spreads:</strong> Network intrusion followed by driver-based security shutdown; pivots between related companies</div>
+    </div>
+    <div class="story-source">Source: <a href="https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/" rel="noopener noreferrer" target="_blank">BleepingComputer (citing Symantec)</a></div>
+  </div>
+</details>
+<details class="story" id="story-6">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>Microsoft&#x27;s December update is its biggest ever: 1,541 fixes, including flaws already used in attacks</h4>
+      <span class="severity severity-high">High</span>
+    </div>
+    <div class="malware-name">Microsoft December 2026 Patch Tuesday (exploited zero-days incl. CVE-2026-139934, CVE-2026-145693)</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>Once a month Microsoft releases security fixes for Windows, Office and its other products. This month&#x27;s batch was the largest in the company&#x27;s history, and it includes fixes for weaknesses criminals were already using. Running Windows Update this week is one of the simplest ways to stay safe.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>Open Settings &gt; Windows Update, install all updates, and restart your PC.</li><li>Update Microsoft Office/Microsoft 365 apps too (they update through Office or the Microsoft Store).</li><li>If your business runs its own Exchange email server, have your IT provider install the December fix now.</li><li>Businesses using Azure API Management (Classic) should rotate stored keys and secrets as Microsoft advises.</li><li>If your computer still runs Windows 10, make sure it&#x27;s enrolled in Extended Security Updates or plan an upgrade.</li></ul></div>
+    <p>BleepingComputer (Dec 8, 2026) reported that Microsoft&#x27;s December 2026 Patch Tuesday addressed a record 1,541 vulnerabilities, 105 rated Critical (78 remote code execution), with two publicly disclosed flaws and two actively exploited zero-days. CVE-2026-139934 is an Azure API Management Classic-tier privilege escalation used to steal customers&#x27; API credentials and secrets (linked to attacks on Norwegian organizations); Microsoft fixed it Nov 19 but says customers must rotate exposed secrets. CVE-2026-145693 is an Exchange Server cross-site scripting flaw exploited against Outlook on the web users (covered in last week&#x27;s issue). Windows 11 updates are KB5135566 and KB5131087; Windows 10 extended security update is KB5134642. Microsoft attributes the volume partly to AI-driven bug discovery.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> Windows 10/11, Microsoft Exchange Server, Azure</div>
+      <div><strong>How it spreads:</strong> Unpatched software flaws</div>
+    </div>
+    <div class="story-source">Source: <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/" rel="noopener noreferrer" target="_blank">BleepingComputer</a></div>
+  </div>
+</details>
+      </div>
+    </section>
+
+
+
+    <section aria-labelledby="quick-hits">
+      <h3 id="quick-hits">Quick Hits</h3>
+      <div class="quick-hits-box">
+        <ul class="quick-hits">
+<li>Ransomware takedown: German police seized the Chaos ransomware gang&#x27;s dark-web sites and confirmed it&#x27;s the same crew once known as Royal and BlackSuit, blamed for 670+ victims and about $370 million in damages; Ukrainian police said the crew used AI-generated voice messages posing as IT support. (BleepingComputer, Dec 11 — https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/)</li>
+<li>Business networks: F5 warned that flaws in BIG-IP APM (CVE-2026-145717) and its AI Guardrails/AI Red Team products were exploited before patches existed; CISA ordered federal agencies to patch within two weeks. (BleepingComputer, Dec 11)</li>
+<li>CISA added 11 actively exploited flaws to its must-patch list Dec 9–11, including Fortinet FortiAnalyzer/FortiManager, Palo Alto PAN-OS, JetBrains TeamCity and Cisco Secure Email Gateway — ask your IT provider if you use any of these. (CISA, Dec 10 — https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog)</li>
+<li>Parents: 820 YouTube videos on 253 channels (3 million+ views) pushed fake Roblox &#x27;multi-account&#x27; and shader tools that install password-stealing Chrome extensions. Only add extensions from the Chrome Web Store. (BleepingComputer/Check Point, Dec 4)</li>
+<li>Android: ESET found &#x27;TZRat&#x27;, which tricks people into installing a fake app, then quietly turns on developer tools to stream and control the phone&#x27;s screen. Install apps only from Google Play. (The Hacker News, Dec 2)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h3 id="sources">Sources</h3>
+      <div class="sources-note">Primary sources this week: The Hacker News (Mailbird security notice), Malwarebytes and Jamf Threat Labs (LawfulRAT), Socket Threat Research (Mops Stealer), BleepingComputer (FL Studio, Emperador/Symantec, Patch Tuesday, F5, Chaos takedown, Roblox/Check Point), CISA KEV alerts, ESET (TZRat). Newly useful sources to keep checking: Socket Threat Research blog (socket[.]dev/blog), Jamf Threat Labs (Mac threats), Symantec/security[.]com threat intelligence, Island research, and Italy&#x27;s CERT-AGID weekly campaign summaries.</div>
+    </section>
+
+    <section class="subscribe-box" id="subscribe" aria-labelledby="subscribe-heading">
+      <div class="subscribe-box-inner">
+        <h3 id="subscribe-heading">Subscribe to Virus Watch Weekly</h3>
+        <p class="subscribe-lead">Get plain-English malware roundups every Monday. Free — just enter your email.</p>
+        <form id="subscribe-form" class="subscribe-form" novalidate>
+          <div class="subscribe-fields">
+            <div class="form-group">
+              <label for="sub-name">Name <span class="optional">(optional)</span></label>
+              <input type="text" id="sub-name" name="name" autocomplete="name" placeholder="Jane Doe" />
+            </div>
+            <div class="form-group">
+              <label for="sub-email">Email <span class="required">*</span></label>
+              <input type="email" id="sub-email" name="email" required autocomplete="email" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Subscribe</button>
+            <a class="btn btn-secondary" href="../subscribe.html">Manage subscription</a>
+          </div>
+        </form>
+        <div id="form-message" class="msg" role="status" aria-live="polite"></div>
+        <p class="subscribe-hint">Or email <a href="mailto:jbarnes@nexalending.com?subject=SUBSCRIBE">jbarnes@nexalending.com</a> with the subject <strong>SUBSCRIBE</strong>.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="archive">
+      <h3 id="archive">Archive</h3>
+      <ul class="archive-list">
+<li><a href="2026-12-07.html">2026-12-07</a></li>
+<li><a href="2026-11-30.html">2026-11-30</a></li>
+<li><a href="2026-11-23.html">2026-11-23</a></li>
+<li><a href="2026-11-16.html">2026-11-16</a></li>
+<li><a href="2026-11-09.html">2026-11-09</a></li>
+<li><a href="2026-11-02.html">2026-11-02</a></li>
+<li><a href="2026-10-26.html">2026-10-26</a></li>
+<li><a href="2026-10-19.html">2026-10-19</a></li>
+<li><a href="2026-10-12.html">2026-10-12</a></li>
+<li><a href="2026-10-05.html">2026-10-05</a></li>
+<li><a href="2026-09-28.html">2026-09-28</a></li>
+<li><a href="2026-09-21.html">2026-09-21</a></li>
+<li><a href="2026-09-18.html">2026-09-18</a></li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">
+      <p>Virus Watch Weekly · Issue 14 · 2026-12-14</p>
+      <p>
+        <a href="../subscribe.html">Subscribe</a>
+        ·
+        <a href="../subscribe.html?action=unsubscribe">Unsubscribe</a>
+        ·
+        <a href="../index.html">Latest issue</a>
+      </p>
+      <div class="author-card">
+        <img class="author-photo" src="../assets/brand/james-barnes.jpg" alt="James Barnes" width="72" height="72" />
+        <div class="author-info">
+          <strong>James Barnes</strong>
+          <div>Senior Loan Officer · NEXA Lending LLC</div>
+          <div>NMLS #215987 · Company NMLS #1660690</div>
+          <div><a href="tel:+15122288124">(512) 228-8124</a> · <a href="mailto:jbarnes@nexalending.com">jbarnes@nexalending.com</a></div>
+          <div><a href="https://www.nexalending.com" rel="noopener" target="_blank">NEXALending.com</a> · Licensed in AR, CO, TX</div>
+          <div class="author-disclaimer">Equal Housing Lender · Research summaries only — not formal threat intel.</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="../assets/newsletter.js"></script>
+</body>
+</html>
