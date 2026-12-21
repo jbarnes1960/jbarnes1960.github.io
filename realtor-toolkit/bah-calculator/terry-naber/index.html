@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>What Does Your BAH Buy You? — 2027 BAH Calculator · Terry Naber, RE/MAX Properties & James Barnes, NEXA Lending</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f4; --surface:#ffffff; --surface2:#f4f6f8; --ink:#14202e; --muted:#5b6b7d;
+    --line:#d7dee6; --navy:#12263f; --navy2:#1b3a5f; --gold:#c19a2e; --gold-soft:#fdf3d7;
+    --green:#177245; --green-bg:#e6f4ec; --accent:#1d5fae; --accent-bg:#e8f0fa;
+    --warn-bg:#fff7e0; --warn-line:#e3c86a; --radius:16px;
+    --shadow:0 10px 30px rgba(18,38,63,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141d; --surface:#16212f; --surface2:#1b2939; --ink:#eef3f8; --muted:#9db0c3;
+      --line:#2b3d52; --navy:#0a1624; --navy2:#132a46; --gold:#e0b93f; --gold-soft:#2c270f;
+      --green:#4cc38a; --green-bg:#123325; --accent:#6aa9ec; --accent-bg:#16283f;
+      --warn-bg:#2a2410; --warn-line:#6b5c22; --shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Barlow",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,select,input{font:inherit}
+  button,[role="button"],select,input[type="range"]{min-height:44px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+  h1,h2,h3{font-family:"Barlow Condensed","Barlow",sans-serif;letter-spacing:.01em;margin:0}
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;border-radius:0 0 22px 22px;margin:0 -16px;padding:30px 20px 26px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;border:26px solid rgba(193,154,46,.22);border-radius:50%}
+  .hero .kicker{font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#e8c95a;margin:0 0 8px}
+  .hero h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:.98;font-weight:700;text-transform:uppercase;max-width:640px;position:relative;z-index:1}
+  .hero h1 em{font-style:normal;color:#e8c95a}
+  .hero p.lede{margin:14px 0 0;max-width:620px;font-size:1.06rem;color:#dbe6f2;position:relative;z-index:1}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600}
+  /* Layout */
+  .grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+  @media(min-width:900px){.grid{grid-template-columns:5fr 7fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .card h2{font-size:1.55rem;font-weight:700;text-transform:uppercase}
+  .card h2 .step{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-family:"Barlow",sans-serif;font-size:.95rem;font-weight:800;vertical-align:4px;margin-right:8px}
+  @media (prefers-color-scheme: dark){.card h2 .step{background:var(--gold);color:#14202e}}
+  .sub{color:var(--muted);font-size:.95rem;margin:6px 0 16px}
+  label.flabel{display:block;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+  label.flabel:first-of-type{margin-top:0}
+  select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:600;font-size:1rem;min-height:48px}
+  select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+  .seg button{border:0;background:var(--surface2);color:var(--muted);font-weight:700;padding:12px 8px;cursor:pointer;min-height:48px;font-size:.98rem}
+  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){.seg button[aria-pressed="true"]{background:var(--gold);color:#14202e}}
+  .seg button small{display:block;font-weight:500;font-size:.78rem;opacity:.85}
+  .note{font-size:.86rem;color:var(--muted);margin-top:8px}
+  /* BAH result */
+  .bah-box{margin-top:20px;background:var(--navy);color:#fff;border-radius:14px;padding:18px;text-align:center}
+  .bah-box .lab{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:#bcd0e6;font-weight:700}
+  .bah-box .amt{font-family:"Barlow Condensed",sans-serif;font-size:3.4rem;font-weight:700;line-height:1;margin:4px 0 2px;color:#fff}
+  .bah-box .amt span{font-size:1.3rem;color:#e8c95a;font-weight:600}
+  .bah-box .det{font-size:.95rem;color:#dbe6f2}
+  .bah-box .yr{margin-top:10px;display:inline-block;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600}
+  /* Results */
+  .price-hero{display:grid;grid-template-columns:1fr;gap:12px;margin-top:4px}
+  @media(min-width:560px){.price-hero{grid-template-columns:1fr 1fr}}
+  .price-tile{border-radius:14px;padding:16px;border:1.5px solid var(--line);background:var(--surface2)}
+  .price-tile.main{background:var(--green-bg);border-color:var(--green)}
+  .price-tile .lab{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .price-tile.main .lab{color:var(--green)}
+  .price-tile .val{font-family:"Barlow Condensed",sans-serif;font-size:2.5rem;font-weight:700;line-height:1.05}
+  .price-tile .cap{font-size:.88rem;color:var(--muted)}
+  table.break{width:100%;border-collapse:collapse;margin-top:16px;font-size:.97rem}
+  table.break td,table.break th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+  table.break td:first-child,table.break th:first-child{text-align:left}
+  table.break tr.total td{font-weight:800;border-bottom:0;font-size:1.05rem}
+  .controls{margin-top:18px;border-top:1px dashed var(--line);padding-top:6px}
+  .slider-row{display:flex;align-items:center;gap:12px}
+  .slider-row output{font-weight:800;font-size:1.1rem;min-width:74px;text-align:right}
+  input[type="range"]{flex:1;accent-color:var(--accent);height:44px}
+  .check{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:10px;margin-top:10px;cursor:pointer;background:var(--surface)}
+  .check input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:none}
+  .check > span > b{display:block;font-size:.98rem}
+  .check span{font-size:.87rem;color:var(--muted);display:block}
+  .check.on{border-color:var(--accent);background:var(--accent-bg)}
+  details.assump{margin-top:14px;border:1.5px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.assump summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+  .assump-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:14px}
+  .assump-grid label{font-size:.85rem;font-weight:600;color:var(--muted);display:block}
+  .assump-grid input{width:100%;margin-top:4px;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-height:44px;font-weight:600}
+  /* Search */
+  .search-btns{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  a.search-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;background:var(--navy);color:#fff;font-weight:700;border-radius:12px;padding:14px 16px;min-height:52px;font-size:1rem}
+  a.search-btn.alt{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+  a.search-btn .arr{font-size:1.2rem}
+  a.search-btn small{display:block;font-weight:500;opacity:.8;font-size:.83rem}
+  /* Callouts */
+  .callouts{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+  @media(min-width:900px){.callouts{grid-template-columns:1fr 1fr 1fr}}
+  .callout{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .callout h3{font-size:1.25rem;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+  .callout p{margin:0;font-size:.95rem;color:var(--muted)}
+  .callout p b{color:var(--ink)}
+  .callout .big{font-family:"Barlow Condensed",sans-serif;font-size:1.9rem;font-weight:700;color:var(--ink);line-height:1.1;margin:6px 0}
+  /* Chart */
+  .chart-card{margin-top:18px}
+  .chart-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+  .chart-tools button{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;min-height:44px}
+  .chart-tools button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  @media (prefers-color-scheme: dark){.chart-tools button[aria-pressed="true"]{background:var(--gold);color:#14202e;border-color:var(--gold)}}
+  .chart-head,.chart-row{display:grid;grid-template-columns:86px 1fr 1fr;gap:8px;align-items:center;padding:9px 10px}
+  .chart-head{font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line)}
+  .chart-row{border-bottom:1px solid var(--line);font-size:.98rem}
+  .chart-row:last-child{border-bottom:0}
+  .chart-row .rk{font-weight:800}
+  .chart-row .rk small{display:block;font-weight:500;color:var(--muted);font-size:.76rem;line-height:1.25}
+  .chart-row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .chart-row .v.dim{color:var(--muted);font-weight:500}
+  .chart-row.sel{background:var(--gold-soft);border-radius:8px;outline:2px solid var(--gold)}
+  .chart-group{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;padding:14px 10px 4px;color:var(--navy)}
+  @media (prefers-color-scheme: dark){.chart-group{color:var(--gold)}}
+  .dv-callout{margin-top:18px;background:var(--gold-soft);border:2px solid var(--gold);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;gap:16px;align-items:flex-start}
+  .dv-callout .badge{flex:none;width:52px;height:52px;border-radius:50%;background:var(--gold);color:#14202e;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800}
+  .dv-callout h3{font-size:1.5rem;text-transform:uppercase;font-weight:700;line-height:1.05}
+  .dv-callout p{margin:6px 0 0;font-size:1rem}
+  .dv-callout p.small{font-size:.88rem;color:var(--muted)}
+  @media(max-width:520px){.dv-callout{flex-direction:column}}
+  .fineprint{margin-top:18px;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:16px 18px;font-size:.9rem}
+  .fineprint h3{font-size:1.15rem;text-transform:uppercase;margin-bottom:6px}
+  .fineprint p{margin:0 0 8px}
+  .fineprint p:last-child{margin-bottom:0}
+  footer{margin-top:22px;text-align:center;color:var(--muted);font-size:.88rem}
+  footer b{color:var(--ink)}
+  /* Buyer's Kit request */
+  .kit-card{margin-top:18px;border:2px solid var(--gold);background:var(--surface)}
+  .kit-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:4px}
+  @media(min-width:820px){.kit-grid{grid-template-columns:1fr 1fr;gap:26px}}
+  .kit-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .kit-list li{display:flex;gap:10px;align-items:flex-start;font-size:.97rem}
+  .kit-list .tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--green-bg);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;margin-top:1px}
+  .kit-list b{color:var(--ink)}
+  .kit-list span{color:var(--muted)}
+  a.sample-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;text-decoration:none;font-weight:700;color:var(--accent);border:1.5px solid var(--line);background:var(--surface2);border-radius:10px;padding:11px 14px;min-height:48px}
+  a.sample-link:hover{border-color:var(--accent)}
+  .kit-form label.flabel:first-of-type{margin-top:0}
+  .kit-form input[type="text"],.kit-form input[type="email"]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:600;font-size:1rem;min-height:48px}
+  .kit-form input::placeholder{color:var(--muted);font-weight:500}
+  .kit-send{width:100%;margin-top:18px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;font-size:1.05rem;padding:15px 16px;min-height:54px;cursor:pointer}
+  @media (prefers-color-scheme: dark){.kit-send{background:var(--gold);color:#14202e}}
+  .kit-status{margin-top:12px;font-size:.95rem;border-radius:10px;padding:12px 14px;display:none}
+  .kit-status.show{display:block}
+  .kit-status.ok{background:var(--green-bg);color:var(--ink);border:1.5px solid var(--green)}
+  .kit-status.err{background:var(--warn-bg);color:var(--ink);border:1.5px solid var(--warn-line)}
+  .kit-status a{font-weight:700;color:var(--accent)}
+  .hidden{display:none!important}
+
+  /* Contact block (added Dec 19, 2026) */
+  .contact-card{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;display:grid;grid-template-columns:auto 1fr;gap:18px 26px;align-items:center;text-align:left}
+  .contact-photo{width:132px;height:132px;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--gold);box-shadow:0 6px 18px rgba(18,38,63,.18);background:#000}
+  .contact-kicker{font-family:"Barlow Condensed","Barlow",sans-serif;text-transform:uppercase;letter-spacing:.12em;font-weight:600;font-size:.95rem;color:var(--gold);margin:0 0 2px}
+  .contact-name{font-family:"Barlow Condensed","Barlow",sans-serif;font-size:2.2rem;line-height:1;font-weight:700;text-transform:uppercase;color:var(--navy);margin:0}
+  .contact-role{margin:6px 0 0;font-weight:600;font-size:1.05rem;color:var(--ink)}
+  .contact-nmls{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+  .contact-nmls b{color:var(--ink)}
+  .contact-details{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:18px}
+  .contact-item{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+  .contact-item .lbl{display:block;font-family:"Barlow Condensed","Barlow",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+  .contact-item a{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
+  .contact-item a:hover{text-decoration:underline}
+  .contact-item .sep{color:var(--muted);margin:0 6px}
+  .contact-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:10px}
+  .contact-actions a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 20px;border-radius:12px;font-weight:800;font-size:1rem;text-decoration:none;border:1.5px solid transparent}
+  .contact-actions .apply{background:var(--navy);color:#fff}
+  .contact-actions .call{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .contact-actions .call:hover{border-color:var(--accent)}
+  @media (prefers-color-scheme: dark){
+    .contact-name{color:var(--ink)}
+    .contact-actions .apply{background:var(--gold);color:#14202e}
+  }
+  @media(max-width:720px){.contact-details{grid-template-columns:1fr}}
+  @media(max-width:560px){
+    .contact-card{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px 16px}
+    .contact-details{text-align:left;width:100%}
+    .contact-actions{width:100%}
+    .contact-actions a{flex:1 1 100%}
+    .contact-photo{width:120px;height:120px}
+  }
+</style>
+<style>
+/* Co-branded header: Terry Naber (first) + James Barnes */
+.cobrand{margin:14px 0 6px;background:#12263f;border:1px solid #2a4468;border-top:4px solid #e0b93f;border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:1fr;gap:14px;color:#fff}
+.cb-person{display:flex;align-items:center;gap:14px;min-width:0}
+.cb-person+.cb-person{border-top:1px solid #2a4468;padding-top:14px}
+.cb-photo{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #e0b93f;flex:none;background:#000}
+.cb-txt{min-width:0;flex:1}
+.cb-name{font-family:"Barlow Condensed","Barlow",sans-serif;text-transform:uppercase;font-weight:700;font-size:1.7rem;line-height:1;letter-spacing:.02em;margin:0;color:#fff}
+.cb-role{margin:4px 0 0;font-weight:700;font-size:.95rem;color:#e0b93f}
+.cb-line{margin:3px 0 0;font-size:.9rem;color:#dbe6f2;line-height:1.35}
+.cb-line a{color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+.cb-line a:hover{text-decoration:underline}
+.cb-logo{height:40px;width:auto;display:block;flex:none}
+.cb-logo-pill{background:#fff;border-radius:10px;padding:5px 9px;flex:none;display:flex;align-items:center}
+.cb-logo-pill .cb-logo{height:34px}
+@media(min-width:760px){.cobrand{grid-template-columns:1fr 1fr;gap:0}.cb-person+.cb-person{border-top:0;padding-top:0;border-left:1px solid #2a4468;padding-left:18px;margin-left:18px}}
+@media(max-width:520px){.cb-person{flex-wrap:wrap}.cb-txt{flex:1 1 calc(100% - 104px)}.cb-logo,.cb-logo-pill{margin-left:98px}.cb-line a{display:block}.cb-dot{display:none}}
+.contact-card.terry{margin-top:26px}
+.contact-card.terry .contact-logo{background:#fff;border-radius:10px;padding:6px 12px;height:52px;width:auto;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="cobrand" aria-label="Your real estate and lending team">
+    <div class="cb-person" id="cb-terry">
+      <img class="cb-photo" src="https://jbarnes1960.github.io/assets/brand/terry-naber-remax.jpg" width="84" height="84" alt="Terry Naber, REALTOR, RE/MAX Properties" decoding="async">
+      <div class="cb-txt">
+        <p class="cb-name">Terry Naber</p>
+        <p class="cb-role">REALTOR&reg; &middot; RE/MAX Properties</p>
+        <p class="cb-line"><a href="tel:7194918966">(719) 491-8966</a> <span class="cb-dot">&middot;</span> <a href="mailto:terry.naber@wesellmore.net">terry.naber@wesellmore.net</a><br><a href="https://www.buysellcoloradosprings.com" target="_blank" rel="noopener">buysellcoloradosprings.com</a></p>
+      </div>
+      <span class="cb-logo-pill"><img class="cb-logo" src="data:image/png;base64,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" alt="RE/MAX Properties" height="34"></span>
+    </div>
+    <div class="cb-person" id="cb-james">
+      <img class="cb-photo" src="../../assets/james-headshot.png" width="84" height="84" alt="James Barnes, Senior Loan Officer, NEXA Lending" decoding="async">
+      <div class="cb-txt">
+        <p class="cb-name">James Barnes</p>
+        <p class="cb-role">Senior Loan Officer &middot; NEXA Lending LLC</p>
+        <p class="cb-line"><a href="tel:5122288124">(512) 228-8124</a> <span class="cb-dot">&middot;</span> <a href="mailto:jbarnes@nexalending.com">jbarnes@nexalending.com</a><br>NMLS #215987 &middot; Company NMLS #1660690</p>
+      </div>
+      <img class="cb-logo" src="../../assets/nexa-logo.png" alt="NEXA Lending" height="40">
+    </div>
+  </section>
+
+  <header class="hero">
+    <p class="kicker">Colorado Springs · For service members living off post</p>
+    <h1>Exactly what your <em>BAH</em> can buy you in <em>2027</em></h1>
+    <p class="lede">Your Basic Allowance for Housing is tax-free money the military pays you every month to live off post. If you're renting, you're already paying a housing payment — you just don't own anything at the end of it. Pick your rank and your base below and see the home your BAH already covers.</p>
+    <div class="chips">
+      <span class="chip">✓ $0 down with a VA loan</span>
+      <span class="chip">✓ BAH is tax-free</span>
+      <span class="chip">✓ Official 2027 DoD rates</span>
+      <span class="chip">✓ Fort Carson · Peterson · Schriever · USAFA</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- STEP 1 -->
+    <section class="card" aria-labelledby="s1">
+      <h2 id="s1"><span class="step">1</span>Find your BAH</h2>
+      <p class="sub">BAH is set by your duty station, your pay grade, and whether you have dependents. Rates below are the official 2027 tables, effective January 1, 2027.</p>
+
+      <label class="flabel" for="baseSel">Your duty station</label>
+      <select id="baseSel">
+        <optgroup label="Colorado">
+          <option value="carson">Fort Carson — Colorado Springs, CO</option>
+          <option value="peterson">Peterson Space Force Base — Colorado Springs, CO</option>
+          <option value="schriever">Schriever Space Force Base — Colorado Springs, CO</option>
+          <option value="academy">U.S. Air Force Academy — Colorado Springs, CO</option>
+        </optgroup>
+        <optgroup label="Texas">
+          <option value="hood">Fort Hood — Killeen, TX</option>
+          <option value="bliss">Fort Bliss — El Paso, TX</option>
+          <option value="lackland">JBSA-Lackland — San Antonio, TX</option>
+          <option value="randolph">JBSA-Randolph — San Antonio, TX</option>
+          <option value="samhouston">JBSA-Fort Sam Houston — San Antonio, TX</option>
+          <option value="bullis">JBSA-Camp Bullis — San Antonio, TX</option>
+        </optgroup>
+      </select>
+      <p class="note" id="mhaNote">Military Housing Area CO046 · Colorado Springs, CO. All four Colorado Springs installations share this one rate table.</p>
+
+      <label class="flabel" for="rankSel">Your pay grade / rank</label>
+      <select id="rankSel"></select>
+
+      <label class="flabel" id="depLabel">Dependents</label>
+      <div class="seg" role="group" aria-labelledby="depLabel">
+        <button type="button" id="depYes" aria-pressed="true">With dependents<small>Spouse and/or children</small></button>
+        <button type="button" id="depNo" aria-pressed="false">Without dependents<small>Single, no dependents</small></button>
+      </div>
+      <p class="note" id="depGapNote"></p>
+
+      <div class="bah-box" aria-live="polite">
+        <div class="lab">Your 2027 BAH</div>
+        <div class="amt" id="bahAmt">$2,427<span> /mo</span></div>
+        <div class="det" id="bahDet">E-5 · Sergeant · with dependents · Fort Carson</div>
+        <div class="yr" id="bahYr">= $29,124 a year, tax-free</div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="card" aria-labelledby="s2">
+      <h2 id="s2"><span class="step">2</span>What it buys you</h2>
+      <p class="sub">This works the math backwards: if your whole housing payment — principal, interest, taxes, and insurance — equals your BAH, here's the home price that payment carries on a VA loan.</p>
+
+      <div class="price-hero">
+        <div class="price-tile main">
+          <div class="lab">Home price at exactly your BAH</div>
+          <div class="val" id="priceAtBah">$0</div>
+          <div class="cap" id="capAtBah">Total payment = your BAH</div>
+        </div>
+        <div class="price-tile">
+          <div class="lab">With a $500 stretch</div>
+          <div class="val" id="priceStretch">$0</div>
+          <div class="cap" id="capStretch">Payment = BAH + $500/mo — a little out of pocket opens up a lot more house</div>
+        </div>
+      </div>
+
+      <table class="break" aria-label="Estimated monthly payment breakdown at the home price your BAH carries">
+        <tr><th scope="row" style="font-weight:600">Principal & interest</th><td id="bdPI">$0</td></tr>
+        <tr><th scope="row" style="font-weight:600">Property taxes (est.)</th><td id="bdTax">$0</td></tr>
+        <tr><th scope="row" style="font-weight:600">Homeowner's insurance (est.)</th><td id="bdIns">$0</td></tr>
+        <tr class="total"><th scope="row">Total monthly payment</th><td id="bdTotal">$0</td></tr>
+        <tr><th scope="row" style="font-weight:600">Loan amount (incl. financed funding fee)</th><td id="bdLoan">$0</td></tr>
+      </table>
+      <p class="note" style="margin-top:10px"><b style="color:var(--ink)">Disclaimer — property taxes are an estimate:</b> The tax figure above uses a default rate for the selected market — <span id="taxDiscRate">0.48%</span> of price per year for <span id="taxDiscMarket">Fort Carson / Colorado Springs</span> — and will vary by home. Actual property taxes depend on the county, city, and school district, the home's assessed value, and any exemptions you qualify for, and can be higher or lower than shown. If your actual taxes are higher, the home price your BAH carries will be lower. Verify the taxes on any specific home with the county tax office and your lender before you make an offer.</p>
+
+      <div class="controls">
+        <label class="flabel" for="rateSlider">Sample VA interest rate — <span style="text-transform:none;letter-spacing:0">illustration only, not a quote</span></label>
+        <div class="slider-row">
+          <input type="range" id="rateSlider" min="5" max="8.5" step="0.125" value="6.5" aria-label="Sample interest rate">
+          <output id="rateOut" for="rateSlider">6.500%</output>
+        </div>
+
+        <label class="check" id="feeCheckWrap">
+          <input type="checkbox" id="feeWaived">
+          <span style="color:var(--ink)"><b>Exception: I receive VA disability compensation</b>
+          <span>If you receive VA disability compensation — for example, you're separating or transitioning with a rating — the VA funding fee is waived. Most active-duty buyers do <b>not</b> receive VA disability pay, so the standard math on this page includes the fee. Check this box only if the waiver applies to you.</span></span>
+        </label>
+        <p class="note" id="feeNote">Default math: VA funding fee of 2.15% (first use, $0 down) is included and financed into the loan amount shown above.</p>
+
+        <details class="assump">
+          <summary>Taxes, insurance & loan assumptions</summary>
+          <div class="assump-grid">
+            <div><label for="taxRateIn">Property tax rate (% of price / year)
+              <input type="number" id="taxRateIn" step="0.01" min="0" max="5"></label></div>
+            <div><label for="insRateIn">Homeowner's insurance rate (% of price / year)
+              <input type="number" id="insRateIn" step="0.01" min="0" max="5" value="0.55"></label></div>
+            <div><label for="downIn">Down payment ($)
+              <input type="number" id="downIn" step="500" min="0" value="0"></label></div>
+            <div><label for="feeIn">VA funding fee (%)
+              <input type="number" id="feeIn" step="0.05" min="0" max="5" value="2.15"></label></div>
+          </div>
+          <p class="note" style="margin:0 0 12px">30-year fixed VA loan, $0 down by default. Tax defaults reflect each market: Colorado Springs property taxes are famously low (0.48% default) — a 4,300 sq ft Colorado Springs home can run about $170/month in taxes — while Texas taxes run much higher (2.30% default around Killeen, 2.20% around El Paso, 1.80% around San Antonio), which is why the same BAH buys more house in one market than the other. These rates are estimates only — actual taxes vary by taxing district, assessed value, and exemptions. You can change the tax rate above to match a specific home. Homeowner's insurance is estimated at 0.55% of the home price per year, divided monthly — so the insurance line in the breakdown is figured from the price of the home, not a flat dollar amount, and it moves up or down as the solved home price moves. You can change that rate above, too. HOA dues, if any, are not included.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <!-- STEP 3 -->
+  <section class="card" style="margin-top:18px" aria-labelledby="s3">
+    <h2 id="s3"><span class="step">3</span>See actual homes in that range</h2>
+    <p class="sub" id="searchSub">These open Realtor.com with the price your BAH carries plus $10,000 already set as the top price — VA loans are very flexible, so homes just above your exact BAH price still show up.</p>
+    <label class="flabel" for="searchBaseSel">Your duty station — search area</label>
+    <select id="searchBaseSel" aria-describedby="searchAreaNote">
+      <optgroup label="Colorado">
+        <option value="carson">Fort Carson — Colorado Springs, CO</option>
+        <option value="peterson">Peterson Space Force Base — Colorado Springs, CO</option>
+        <option value="schriever">Schriever Space Force Base — Colorado Springs, CO</option>
+        <option value="academy">U.S. Air Force Academy — Colorado Springs, CO</option>
+      </optgroup>
+      <optgroup label="Texas">
+        <option value="hood">Fort Hood — Killeen, TX</option>
+        <option value="bliss">Fort Bliss — El Paso, TX</option>
+        <option value="lackland">JBSA-Lackland — San Antonio, TX</option>
+        <option value="randolph">JBSA-Randolph — San Antonio, TX</option>
+        <option value="samhouston">JBSA-Fort Sam Houston — San Antonio, TX</option>
+        <option value="bullis">JBSA-Camp Bullis — San Antonio, TX</option>
+      </optgroup>
+    </select>
+    <p class="note" id="searchAreaNote">Pick your station here and the searches below update to that market — this stays in sync with Step 1, so the BAH, price, and homes you see are always for the same place.</p>
+    <div class="search-btns" id="searchBtns"></div>
+    <p class="note">Tip: start with the “at your BAH” search — it already includes $10,000 of VA flexibility on top of your exact BAH price. If pickings are slim, try the +$500 stretch search — $500 a month is often the difference between a starter home and the home you actually want.</p>
+  </section>
+
+  <!-- STEP 4 — BUYER'S KIT -->
+  <section class="card kit-card" aria-labelledby="s4">
+    <h2 id="s4"><span class="step">4</span>Do you have a house that&rsquo;s currently listed in mind?</h2>
+    <p class="sub">Found a real, currently listed home you&rsquo;re interested in — not just a price range? Tell us the address and we&rsquo;ll build you a free <b style="color:var(--ink)">Buyer&rsquo;s Kit</b> for that exact house and email it to you. No cost, no obligation.</p>
+
+    <div class="kit-grid">
+      <div>
+        <ul class="kit-list">
+          <li><span class="tick" aria-hidden="true">✓</span><span><b>The full payment, broken out</b> — <span>principal & interest, property taxes, homeowner&rsquo;s insurance, and HOA if there is one (the full PITI picture) for that specific home.</span></span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span><b>Loan options side by side</b> — <span>payments compared across loan types, including VA $0 down, FHA, and conventional, so you can see which fits your BAH best.</span></span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span><b>Estimated cash to close</b> — <span>down payment, closing costs, and prepaids for that home, so there are no surprises at the closing table.</span></span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span><b>The home itself</b> — <span>property highlights, key facts, and photos, plus the steps from pre-approval to closing and a document checklist to get started.</span></span></li>
+        </ul>
+        <a class="sample-link" href="https://jbarnes1960.github.io/realtor-toolkit/samples/108-kleberg-ct-georgetown-buyers-kit.pdf" target="_blank" rel="noopener">See a sample Buyer&rsquo;s Kit (PDF) <span aria-hidden="true">→</span></a>
+        <p class="note">Sample: a Buyer&rsquo;s Kit prepared for 108 Kleberg Court, Georgetown, TX — payments for four loan options, cash-to-close estimates, and the path to closing, all for one listed home.</p>
+      </div>
+
+      <form class="kit-form" id="kitForm" novalidate>
+        <label class="flabel" for="kitAddress">Property address — the listed home</label>
+        <input type="text" id="kitAddress" name="address" autocomplete="street-address" placeholder="e.g. 123 Main St, Colorado Springs, CO 80923" required>
+        <label class="flabel" for="kitEmail">Your email — where to send the kit</label>
+        <input type="email" id="kitEmail" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+        <button type="submit" class="kit-send" id="kitSend">Send request — opens your email app</button>
+        <p class="note">Pressing send opens your email app with a message already addressed to James Barnes at NEXA Lending (jbarnes@nexalending.com) with Terry Naber copied, carrying the property address and your email — just hit send in your email app and James will build your kit and email it back to you, free. Your BAH selections from Steps 1–2 ride along automatically, so the numbers are run against your actual BAH.</p>
+        <div class="kit-status" id="kitStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <div class="callouts">
+    <div class="callout">
+      <h3>Renting? You're already paying.</h3>
+      <p>Apartments near post routinely rent for right around BAH. That rent builds your landlord's equity. The same monthly amount as a mortgage payment builds <b>yours</b> — and when you PCS, you can often keep the home as a rental or sell it.</p>
+    </div>
+    <div class="callout">
+      <h3>The tax tale of two cities</h3>
+      <div class="big">~$170/mo vs. thousands</div>
+      <p>A large 4,300 sq ft home in <b>Colorado Springs</b> pays roughly <b>$170 a month</b> in property taxes. A comparable home in the Austin area can carry <b>$40,000–$50,000 a year</b>. Killeen sits in between — Texas has no state income tax, but its property taxes take a real bite out of BAH. This calculator uses each market's reality.</p>
+    </div>
+    <div class="callout">
+      <h3>Keep some BAH in your pocket</h3>
+      <p>Buy below your max and the leftover BAH is yours to keep — BAH doesn't shrink just because your payment is smaller. A younger soldier buying a modest home in Killeen can cover the payment <b>and</b> pocket a couple hundred dollars of BAH every month.</p>
+    </div>
+  </div>
+
+  <section class="dv-callout" aria-labelledby="dvH">
+    <div class="badge" aria-hidden="true">★</div>
+    <div>
+      <h3 id="dvH">Are you a 100% disabled veteran?</h3>
+      <p><b>In Texas only:</b> a veteran with a 100% VA disability rating (or rated individually unemployable) does <b>not have to pay any property tax</b> on their Texas homestead — a full exemption on real estate taxes. On a Killeen-area home that can erase the single biggest slice of the monthly payment after principal & interest, and put hundreds of dollars a month back in your pocket.</p>
+      <p><b>Less cash needed at closing, too:</b> with no property tax, there is <b>no tax escrow account to set up at closing</b>. As an example: on a home that would otherwise carry roughly a $400/month tax bill, that alone can mean <b>at least about $800 less cash needed at closing</b> — and no monthly tax escrow padding your payment afterward, either. That's an example estimate based on typical escrow deposits, not a guarantee; your lender will figure your exact closing costs.</p>
+      <p class="small">This is a Texas veteran-homeowner benefit for after you separate — a 100% disabled veteran is generally no longer on active duty drawing BAH — so it is <b>not</b> built into the BAH payment math above. If you're buying near Fort Hood, Fort Bliss / El Paso, or in San Antonio and plan to stay in Texas after service, ask James and your county tax office to run your numbers with the exemption applied. Colorado does not offer an equivalent full property-tax exemption.</p>
+    </div>
+  </section>
+
+  <!-- FULL CHART -->
+  <section class="card chart-card" aria-labelledby="chartH">
+    <h2 id="chartH">Full 2027 BAH chart — every rank</h2>
+    <p class="sub" id="chartSub">Every pay grade from E-1 through O-7 and above, with and without dependents. Your row is highlighted.</p>
+    <div class="chart-tools" role="group" aria-label="Choose housing area for the chart">
+      <button type="button" id="chartCO" aria-pressed="true">Colorado Springs (CO046)</button>
+      <button type="button" id="chartTX" aria-pressed="false">Fort Hood / Killeen (TX286)</button>
+      <button type="button" id="chartSA" aria-pressed="false">San Antonio / JBSA (TX285)</button>
+      <button type="button" id="chartEP" aria-pressed="false">Fort Bliss / El Paso (TX279)</button>
+    </div>
+    <div class="chart-head" aria-hidden="true"><span>Grade</span><span style="text-align:right">With dep.</span><span style="text-align:right">Without dep.</span></div>
+    <div id="chartBody"></div>
+    <p class="note">O-8 through O-10 receive the O-7 rate. Warrant officer and O-1E / O-2E / O-3E (prior-enlisted officer) grades are included. Source: Defense Travel Management Office (DTMO) 2027 BAH rate tables, released December 10, 2026, effective January 1, 2027. BAH follows your duty station's housing area — not the address you choose to live at.</p>
+  </section>
+
+  <div class="fineprint">
+    <h3>Before you sign anything</h3>
+    <p><b>Estimates only — not a loan offer or a rate quote.</b> The interest rate is a sample you can move with the slider; your actual VA rate depends on your credit, the market that day, and your lender. Payment estimates include principal, interest, estimated property taxes, and homeowner's insurance only. They do not include HOA dues, mortgage insurance (VA loans have none), or closing costs.</p>
+    <p><b>Property tax disclaimer:</b> Property taxes are estimated, not guaranteed. This calculator uses 2.30% of the home price per year for Fort Hood / Killeen, TX, 2.20% for Fort Bliss / El Paso, TX, 1.80% for San Antonio, TX, and 0.48% for Colorado Springs, CO as defaults. Your actual tax bill will depend on the specific property — its county, city, and school district tax rates, its assessed value (which is not always the purchase price), and any exemptions that apply — and may be higher or lower than the estimate shown. A higher actual tax rate means a higher monthly payment, or a lower home price at the same payment. Always confirm the current taxes on a home you are considering with the county tax office and your lender.</p>
+    <p><b>Homeowner's insurance disclaimer:</b> Homeowner's insurance is estimated at 0.55% of the home price per year, divided monthly, so the estimate scales with the price of the home rather than using one flat dollar amount for every price. Your actual premium will depend on the home, its location, coverage, and insurer, and may be higher or lower than the estimate shown.</p>
+    <p><b>VA funding fee:</b> Most buyers pay it — 2.15% of the loan amount on a first-use, $0-down VA loan — and it is normally financed into the loan, as this calculator does by default. The fee is waived only for buyers receiving VA disability compensation (and certain other narrow categories). If that's you, check the exception box in Step 2 and watch your buying power rise.</p>
+    <p><b>Texas disabled-veteran exemption:</b> See the gold callout above — in Texas, a 100% disabled veteran pays no property tax on a homestead. It's a post-separation Texas benefit, so it isn't built into the active-duty BAH math above.</p>
+    <p>Verify your exact BAH in the official DTMO BAH Rate Lookup at travel.dod.mil, and talk with a VA lender before making an offer.</p>
+  </div>
+
+  <section class="contact-card terry" id="contact-terry" aria-labelledby="contactTerryName">
+    <img class="contact-photo" src="https://jbarnes1960.github.io/assets/brand/terry-naber-remax.jpg" width="120" height="120" alt="Terry Naber, REALTOR, RE/MAX Properties" loading="lazy" decoding="async">
+    <div class="contact-info">
+      <p class="contact-kicker">Ready to find your home?</p>
+      <p class="contact-name" id="contactTerryName">Terry Naber</p>
+      <p class="contact-role">REALTOR&reg; &middot; RE/MAX Properties &middot; Colorado Springs</p>
+    </div>
+    <div class="contact-details">
+      <div class="contact-item"><span class="lbl">Phone</span><a href="tel:7194918966">(719) 491-8966</a></div>
+      <div class="contact-item"><span class="lbl">Email</span><a href="mailto:terry.naber@wesellmore.net">terry.naber@wesellmore.net</a></div>
+      <div class="contact-item"><span class="lbl">Website</span><a href="https://www.buysellcoloradosprings.com" target="_blank" rel="noopener">buysellcoloradosprings.com</a></div>
+    </div>
+    <div class="contact-actions">
+      <a class="apply" href="mailto:terry.naber@wesellmore.net">Email Terry &rarr;</a>
+      <a class="call" href="tel:7194918966">Call Terry (719) 491-8966</a>
+    </div>
+  </section>
+
+  <section class="contact-card" id="contact-james" aria-labelledby="contactName">
+    <img class="contact-photo" src="../../assets/james-headshot.png" width="152" height="152" alt="James Barnes, Senior Loan Officer, NEXA Lending" loading="lazy" decoding="async">
+    <div class="contact-info">
+      <p class="contact-kicker">Questions about what your BAH can buy?</p>
+      <p class="contact-name" id="contactName">James Barnes</p>
+      <p class="contact-role">Senior Loan Officer, NEXA Lending LLC</p>
+      <p class="contact-nmls"><b>NMLS #215987</b> &nbsp;|&nbsp; Company <b>NMLS #1660690</b> &nbsp;·&nbsp; Over 40 years of experience</p>
+    </div>
+    <div class="contact-details">
+      <div class="contact-item"><span class="lbl">Phone</span><a href="tel:5122288124">(512) 228-8124</a></div>
+      <div class="contact-item"><span class="lbl">Email</span><a href="mailto:jbarnes@nexalending.com">jbarnes@nexalending.com</a></div>
+      <div class="contact-item"><span class="lbl">Websites</span><a href="https://www.bestlenderincolorado.com" target="_blank" rel="noopener">BestLenderinColorado.com</a><span class="sep">|</span><wbr><a href="https://www.bestlenderintexas.com" target="_blank" rel="noopener">BestLenderinTexas.com</a></div>
+    </div>
+    <div class="contact-actions">
+      <a class="apply" href="https://app.bevri.ai/apply/app?lo=215987" target="_blank" rel="noopener">Apply online &rarr;</a>
+      <a class="call" href="tel:5122288124">Call (512) 228-8124</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Prepared for <b>Terry Naber</b>, REALTOR&reg; with RE/MAX Properties, by <b>James Barnes</b> · Senior Loan Officer, NEXA Lending LLC (NMLS #215987 · Company NMLS #1660690) · Over 40 years in the mortgage business<br>Questions about what your BAH can buy? Ask Terry or James before you sign another lease.</p>
+  </footer>
+</div>
+
+<script>
+// ---------- Official 2027 BAH data (DTMO, eff. Jan 1, 2027) ----------
+// [withDependents, withoutDependents] monthly dollars
+var BAH = {
+  CO046: {
+    "E-1":[2196,1740],"E-2":[2196,1740],"E-3":[2196,1740],"E-4":[2196,1740],
+    "E-5":[2427,1881],"E-6":[2508,1989],"E-7":[2556,2208],"E-8":[2619,2451],"E-9":[2712,2460],
+    "W-1":[2520,2127],"W-2":[2583,2448],"W-3":[2661,2466],"W-4":[2733,2508],"W-5":[2829,2568],
+    "O-1E":[2565,2424],"O-2E":[2646,2457],"O-3E":[2748,2493],
+    "O-1":[2445,1962],"O-2":[2505,2355],"O-3":[2658,2469],"O-4":[2856,2553],"O-5":[3000,2583],"O-6":[3024,2634],"O-7+":[3042,2679]
+  },
+  TX286: {
+    "E-1":[1689,1452],"E-2":[1689,1452],"E-3":[1689,1452],"E-4":[1689,1452],
+    "E-5":[1719,1584],"E-6":[1977,1665],"E-7":[2115,1701],"E-8":[2271,1776],"E-9":[2448,1842],
+    "W-1":[1992,1698],"W-2":[2184,1773],"W-3":[2373,1854],"W-4":[2478,2001],"W-5":[2607,2151],
+    "O-1E":[2145,1716],"O-2E":[2343,1827],"O-3E":[2499,1965],
+    "O-1":[1755,1662],"O-2":[1974,1713],"O-3":[2367,1878],"O-4":[2649,2121],"O-5":[2850,2208],"O-6":[2871,2349],"O-7+":[2889,2388]
+  },
+  TX285: {
+    "E-1":[1746,1335],"E-2":[1746,1335],"E-3":[1746,1335],"E-4":[1746,1335],
+    "E-5":[1818,1551],"E-6":[2061,1674],"E-7":[2079,1749],"E-8":[2088,1872],"E-9":[2127,1935],
+    "W-1":[2076,1737],"W-2":[2085,1869],"W-3":[2097,1944],"W-4":[2148,2052],"W-5":[2244,2064],
+    "O-1E":[2082,1815],"O-2E":[2091,1920],"O-3E":[2163,2049],
+    "O-1":[1857,1671],"O-2":[2058,1800],"O-3":[2094,1968],"O-4":[2271,2055],"O-5":[2421,2067],"O-6":[2436,2070],"O-7+":[2451,2079]
+  },
+  TX279: {
+    "E-1":[1677,1377],"E-2":[1677,1377],"E-3":[1677,1377],"E-4":[1677,1377],
+    "E-5":[1845,1458],"E-6":[2118,1584],"E-7":[2169,1686],"E-8":[2223,1905],"E-9":[2295,1977],
+    "W-1":[2133,1635],"W-2":[2193,1902],"W-3":[2265,1989],"W-4":[2307,2121],"W-5":[2370,2178],
+    "O-1E":[2175,1842],"O-2E":[2250,1962],"O-3E":[2319,2106],
+    "O-1":[1884,1512],"O-2":[2115,1794],"O-3":[2262,2013],"O-4":[2385,2163],"O-5":[2475,2190],"O-6":[2493,2238],"O-7+":[2508,2274]
+  }
+};
+var RANK_TITLES = {
+  "E-1":"Private","E-2":"Private","E-3":"Private First Class","E-4":"Specialist / Corporal",
+  "E-5":"Sergeant","E-6":"Staff Sergeant","E-7":"Sergeant First Class","E-8":"Master Sergeant / First Sergeant","E-9":"Sergeant Major",
+  "W-1":"Warrant Officer 1","W-2":"Chief Warrant Officer 2","W-3":"Chief Warrant Officer 3","W-4":"Chief Warrant Officer 4","W-5":"Chief Warrant Officer 5",
+  "O-1E":"Second Lieutenant · prior enlisted","O-2E":"First Lieutenant · prior enlisted","O-3E":"Captain · prior enlisted",
+  "O-1":"Second Lieutenant","O-2":"First Lieutenant","O-3":"Captain","O-4":"Major","O-5":"Lieutenant Colonel","O-6":"Colonel","O-7+":"Brigadier General & above"
+};
+var GROUPS = [
+  {label:"Enlisted", keys:["E-1","E-2","E-3","E-4","E-5","E-6","E-7","E-8","E-9"]},
+  {label:"Warrant Officers", keys:["W-1","W-2","W-3","W-4","W-5"]},
+  {label:"Officers — prior enlisted", keys:["O-1E","O-2E","O-3E"]},
+  {label:"Officers", keys:["O-1","O-2","O-3","O-4","O-5","O-6","O-7+"]}
+];
+var ALL_RANKS = [];
+GROUPS.forEach(function(g){ g.keys.forEach(function(k){ ALL_RANKS.push(k); }); });
+
+var BASES = {
+  carson:   {mha:"CO046", name:"Fort Carson", city:"Colorado Springs", state:"CO", searchCity:"Colorado-Springs_CO", taxRate:0.48, insRate:0.55,
+             areas:[{label:"Colorado Springs, CO", slug:"Colorado-Springs_CO"}]},
+  peterson: {mha:"CO046", name:"Peterson SFB", city:"Colorado Springs", state:"CO", searchCity:"Colorado-Springs_CO", taxRate:0.48, insRate:0.55,
+             areas:[{label:"Colorado Springs, CO", slug:"Colorado-Springs_CO"}]},
+  schriever:{mha:"CO046", name:"Schriever SFB", city:"Colorado Springs", state:"CO", searchCity:"Colorado-Springs_CO", taxRate:0.48, insRate:0.55,
+             areas:[{label:"Colorado Springs, CO", slug:"Colorado-Springs_CO"},{label:"Falcon / Peyton, CO", slug:"Peyton_CO"}]},
+  academy:  {mha:"CO046", name:"U.S. Air Force Academy", city:"Colorado Springs", state:"CO", searchCity:"Colorado-Springs_CO", taxRate:0.48, insRate:0.55,
+             areas:[{label:"Colorado Springs, CO", slug:"Colorado-Springs_CO"},{label:"Monument, CO", slug:"Monument_CO"}]},
+  hood:     {mha:"TX286", name:"Fort Hood", city:"Killeen", state:"TX", searchCity:"Killeen_TX", taxRate:2.30, insRate:0.55,
+             areas:[{label:"Killeen, TX", slug:"Killeen_TX"},{label:"Harker Heights, TX", slug:"Harker-Heights_TX"},{label:"Copperas Cove, TX", slug:"Copperas-Cove_TX"},{label:"Temple, TX", slug:"Temple_TX"}]},
+  bliss:    {mha:"TX279", name:"Fort Bliss", city:"El Paso", state:"TX", searchCity:"El-Paso_TX", taxRate:2.20, insRate:0.55,
+             areas:[{label:"El Paso, TX", slug:"El-Paso_TX"},{label:"Horizon City, TX", slug:"Horizon-City_TX"},{label:"Socorro, TX", slug:"Socorro_TX"}]},
+  lackland: {mha:"TX285", name:"JBSA-Lackland", city:"San Antonio", state:"TX", searchCity:"San-Antonio_TX", taxRate:1.80, insRate:0.55,
+             areas:[{label:"San Antonio, TX", slug:"San-Antonio_TX"}]},
+  randolph: {mha:"TX285", name:"JBSA-Randolph", city:"San Antonio", state:"TX", searchCity:"San-Antonio_TX", taxRate:1.80, insRate:0.55,
+             areas:[{label:"San Antonio, TX", slug:"San-Antonio_TX"},{label:"Schertz, TX", slug:"Schertz_TX"},{label:"Cibolo, TX", slug:"Cibolo_TX"}]},
+  samhouston:{mha:"TX285", name:"JBSA-Fort Sam Houston", city:"San Antonio", state:"TX", searchCity:"San-Antonio_TX", taxRate:1.80, insRate:0.55,
+             areas:[{label:"San Antonio, TX", slug:"San-Antonio_TX"},{label:"Converse, TX", slug:"Converse_TX"}]},
+  bullis:   {mha:"TX285", name:"JBSA-Camp Bullis", city:"San Antonio", state:"TX", searchCity:"San-Antonio_TX", taxRate:1.80, insRate:0.55,
+             areas:[{label:"San Antonio, TX", slug:"San-Antonio_TX"},{label:"Boerne, TX", slug:"Boerne_TX"}]}
+};
+
+var state = { base:"carson", rank:"E-5", dep:true, chartMha:"CO046" };
+
+function $(id){ return document.getElementById(id); }
+function fmt(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+function fmtExact(n){ return "$" + n.toLocaleString("en-US"); }
+
+// Populate rank select
+(function(){
+  var sel = $("rankSel"), html = "";
+  GROUPS.forEach(function(g){
+    html += '<optgroup label="' + g.label + '">';
+    g.keys.forEach(function(k){
+      html += '<option value="' + k + '"' + (k==="E-5" ? " selected" : "") + '>' + k + " — " + RANK_TITLES[k] + "</option>";
+    });
+    html += "</optgroup>";
+  });
+  sel.innerHTML = html;
+})();
+
+function currentBAH(){
+  var b = BASES[state.base];
+  var row = BAH[b.mha][state.rank];
+  return state.dep ? row[0] : row[1];
+}
+function piFactor(annualRatePct){
+  var r = annualRatePct/100/12, n = 360;
+  if(r === 0) return 1/n;
+  var f = Math.pow(1+r, n);
+  return r*f/(f-1);
+}
+// Solve max price for a target total payment
+// Homeowner's insurance is figured as a percentage of the home price per
+// year (default 0.55%), divided monthly — never a flat dollar amount — so
+// it is solved together with the price instead of held fixed.
+function solvePrice(target, ratePct, taxRatePct, insRatePct, down, feePct, waived){
+  var feeRate = waived ? 0 : feePct/100;
+  var factor = piFactor(ratePct);
+  function totalFor(price){
+    var base = Math.max(price - down, 0);
+    var loan = base * (1 + feeRate);
+    var pi = loan * factor;
+    var tax = price * (taxRatePct/100) / 12;
+    var ins = price * (insRatePct/100) / 12;
+    return { total: pi + tax + ins, pi: pi, tax: tax, ins: ins, loan: loan };
+  }
+  var lo = 20000, hi = 2000000, mid = lo;
+  for(var i=0;i<60;i++){
+    mid = (lo+hi)/2;
+    if(totalFor(mid).total < target) lo = mid; else hi = mid;
+  }
+  var res = totalFor(mid);
+  res.price = mid;
+  return res;
+}
+function roundPrice(p){ return Math.floor(p/500)*500; }
+
+function realtorURL(slug, maxPrice){
+  return "https://www.realtor.com/realestateandhomes-search/" + slug + "/price-na-" + maxPrice;
+}
+
+function recalc(){
+  // Keep both duty-station dropdowns (Step 1 and Step 3) in sync with state,
+  // so the BAH, the price, and the Realtor.com searches always match.
+  if($("baseSel") && $("baseSel").value !== state.base) $("baseSel").value = state.base;
+  if($("searchBaseSel") && $("searchBaseSel").value !== state.base) $("searchBaseSel").value = state.base;
+  var b = BASES[state.base];
+  var bah = currentBAH();
+  var row = BAH[b.mha][state.rank];
+  var other = state.dep ? row[1] : row[0];
+  var gap = Math.abs(row[0]-row[1]);
+
+  $("bahAmt").innerHTML = fmtExact(bah) + "<span> /mo</span>";
+  $("bahDet").textContent = state.rank + " · " + RANK_TITLES[state.rank].split(" · ")[0] + " · " + (state.dep ? "with dependents" : "without dependents") + " · " + b.name;
+  $("bahYr").textContent = "= " + fmtExact(bah*12) + " a year, tax-free";
+  $("depGapNote").textContent = "The dependents difference at " + state.rank + " here is " + fmtExact(gap) + "/month (" + fmtExact(other) + (state.dep ? " without" : " with") + " dependents).";
+  $("mhaNote").textContent = b.mha === "CO046"
+    ? "Military Housing Area CO046 · Colorado Springs, CO. All four Colorado Springs installations share this one rate table."
+    : b.mha === "TX285"
+    ? "Military Housing Area TX285 · San Antonio, TX. All four Joint Base San Antonio installations — Lackland, Randolph, Fort Sam Houston, and Camp Bullis — share this one rate table."
+    : b.mha === "TX279"
+    ? "Military Housing Area TX279 · El Paso, TX. Fort Bliss uses the El Paso rate table."
+    : "Military Housing Area TX286 · Fort Hood / Killeen, TX.";
+  $("taxDiscRate").textContent = b.taxRate.toFixed(2) + "%";
+  $("taxDiscMarket").textContent = b.name + " / " + b.city;
+
+  var rate = parseFloat($("rateSlider").value);
+  $("rateOut").textContent = rate.toFixed(3) + "%";
+  var taxRate = parseFloat($("taxRateIn").value) || 0;
+  var insRate = parseFloat($("insRateIn").value) || 0;
+  var down = parseFloat($("downIn").value) || 0;
+  var feePct = parseFloat($("feeIn").value) || 0;
+  var waived = $("feeWaived").checked;
+
+  var atBah = solvePrice(bah, rate, taxRate, insRate, down, feePct, waived);
+  var stretch = solvePrice(bah + 500, rate, taxRate, insRate, down, feePct, waived);
+  // Display exact solved prices so price, funding fee, and loan amount reconcile to the dollar.
+  var pBah = Math.round(atBah.price), pStr = Math.round(stretch.price);
+  // Realtor.com search cap gets +$10,000 of VA flexibility headroom on top of
+  // the exact BAH price — VA loans are very flexible, so homes just above the
+  // exact price still show in the search. The calculator prices above stay exact.
+  var SEARCH_HEADROOM = 10000;
+  var urlBah = roundPrice(atBah.price) + SEARCH_HEADROOM, urlStr = roundPrice(stretch.price) + SEARCH_HEADROOM;
+
+  $("priceAtBah").textContent = fmt(pBah);
+  $("priceStretch").textContent = fmt(pStr);
+  $("capAtBah").textContent = "Total payment " + fmt(bah) + " = your BAH, in " + b.city;
+  $("capStretch").textContent = "Payment " + fmt(bah+500) + "/mo carries about " + fmt(pStr - pBah) + " more house";
+
+  $("bdPI").textContent = fmt(atBah.pi);
+  $("bdTax").textContent = fmt(atBah.tax);
+  $("bdIns").textContent = fmt(atBah.ins);
+  $("bdTotal").textContent = fmt(atBah.total);
+  $("bdLoan").textContent = fmt(atBah.loan);
+  $("feeNote").textContent = waived
+    ? "Funding fee waived in this view (VA disability compensation exception). Loan amount above carries no funding fee."
+    : "Default math: VA funding fee of " + feePct.toFixed(2) + "% (first use, $0 down) is included and financed into the loan amount shown above.";
+  $("feeCheckWrap").className = "check" + (waived ? " on" : "");
+
+  // Search buttons — caps include the +$10,000 VA flexibility headroom
+  var html = "";
+  b.areas.forEach(function(a, idx){
+    html += '<a class="search-btn' + (idx>0 ? " alt" : "") + '" target="_blank" rel="noopener" href="' + realtorURL(a.slug, urlBah) + '"><span>Homes in ' + a.label + ' up to ' + fmt(urlBah) + '<small>Your BAH price + $10,000 VA flexibility · Realtor.com</small></span><span class="arr">→</span></a>';
+  });
+  html += '<a class="search-btn alt" target="_blank" rel="noopener" href="' + realtorURL(b.searchCity, urlStr) + '"><span>Homes in ' + b.city + ', ' + b.state + ' up to ' + fmt(urlStr) + '<small>The +$500 stretch range + $10,000 VA flexibility · Realtor.com</small></span><span class="arr">→</span></a>';
+  $("searchBtns").innerHTML = html;
+  $("searchSub").textContent = "These open Realtor.com with the price your BAH carries plus $10,000 already set as the top price in " + b.city + " — VA loans are very flexible, so homes just above your exact BAH price still show up.";
+
+  renderChart();
+}
+
+function renderChart(){
+  var mha = state.chartMha;
+  var html = "";
+  GROUPS.forEach(function(g){
+    html += '<div class="chart-group">' + g.label + "</div>";
+    g.keys.forEach(function(k){
+      var r = BAH[mha][k];
+      var isSel = (BASES[state.base].mha === mha && state.rank === k);
+      html += '<div class="chart-row' + (isSel ? " sel" : "") + '"><span class="rk">' + k + "<small>" + RANK_TITLES[k] + '</small></span><span class="v' + (state.dep ? "" : " dim") + '">' + fmtExact(r[0]) + '</span><span class="v' + (state.dep ? " dim" : "") + '">' + fmtExact(r[1]) + "</span></div>";
+    });
+  });
+  $("chartBody").innerHTML = html;
+  $("chartCO").setAttribute("aria-pressed", mha==="CO046" ? "true" : "false");
+  $("chartTX").setAttribute("aria-pressed", mha==="TX286" ? "true" : "false");
+  $("chartSA").setAttribute("aria-pressed", mha==="TX285" ? "true" : "false");
+  $("chartEP").setAttribute("aria-pressed", mha==="TX279" ? "true" : "false");
+  $("chartSub").textContent = (mha==="CO046" ? "Colorado Springs, CO (CO046) — Fort Carson, Peterson SFB, Schriever SFB & USAF Academy." : mha==="TX285" ? "San Antonio, TX (TX285) — JBSA-Lackland, JBSA-Randolph, JBSA-Fort Sam Houston & JBSA-Camp Bullis." : mha==="TX279" ? "El Paso, TX (TX279) — Fort Bliss." : "Fort Hood / Killeen, TX (TX286).") + " Every pay grade from E-1 through O-7 and above, with and without dependents. Your row is highlighted.";
+}
+
+function applyBaseDefaults(){
+  var b = BASES[state.base];
+  $("taxRateIn").value = b.taxRate.toFixed(2);
+  $("insRateIn").value = b.insRate.toFixed(2);
+  state.chartMha = b.mha;
+}
+
+// Events
+$("baseSel").addEventListener("change", function(){ state.base = this.value; applyBaseDefaults(); recalc(); });
+$("searchBaseSel").addEventListener("change", function(){ state.base = this.value; applyBaseDefaults(); recalc(); });
+$("rankSel").addEventListener("change", function(){ state.rank = this.value; recalc(); });
+$("depYes").addEventListener("click", function(){ state.dep = true; this.setAttribute("aria-pressed","true"); $("depNo").setAttribute("aria-pressed","false"); recalc(); });
+$("depNo").addEventListener("click", function(){ state.dep = false; this.setAttribute("aria-pressed","true"); $("depYes").setAttribute("aria-pressed","false"); recalc(); });
+["rateSlider","taxRateIn","insRateIn","downIn","feeIn","feeWaived"].forEach(function(id){
+  $(id).addEventListener("input", recalc);
+  $(id).addEventListener("change", recalc);
+});
+$("chartCO").addEventListener("click", function(){ state.chartMha = "CO046"; renderChart(); });
+$("chartTX").addEventListener("click", function(){ state.chartMha = "TX286"; renderChart(); });
+$("chartSA").addEventListener("click", function(){ state.chartMha = "TX285"; renderChart(); });
+$("chartEP").addEventListener("click", function(){ state.chartMha = "TX279"; renderChart(); });
+
+// Buyer's Kit request — static page, so "send" composes a pre-addressed
+// email in the visitor's own email app (mailto). Nothing is submitted
+// anywhere else, and the helper text on the form says exactly that.
+$("kitForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var address = $("kitAddress").value.trim();
+  var email = $("kitEmail").value.trim();
+  var status = $("kitStatus");
+  function fail(msg){
+    status.className = "kit-status show err";
+    status.textContent = msg;
+  }
+  if(!address){ fail("Please enter the property address of the listed home you're interested in."); $("kitAddress").focus(); return; }
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ fail("Please enter a valid email address — that's where your free Buyer's Kit will be sent."); $("kitEmail").focus(); return; }
+
+  var b = BASES[state.base];
+  var bah = currentBAH();
+  var subject = "Free Buyer's Kit request — " + address;
+  var lines = [
+    "Hi James,",
+    "",
+    "Please send me a free Buyer's Kit for this currently listed home:",
+    "",
+    "Property address: " + address,
+    "Send my Buyer's Kit to: " + email,
+    "",
+    "My details from the 2027 BAH calculator on this page:",
+    "Duty station: " + b.name + " (" + b.mha + ")",
+    "Pay grade: " + state.rank + " — " + RANK_TITLES[state.rank].split(" · ")[0],
+    "Dependents: " + (state.dep ? "With dependents" : "Without dependents"),
+    "My 2027 BAH: " + fmtExact(bah) + "/month",
+    "Home price my BAH carries on this page: " + $("priceAtBah").textContent,
+    "",
+    "Referred by Terry Naber, RE/MAX Properties.",
+    "",
+    "Thank you!"
+  ];
+  var href = "mailto:jbarnes@nexalending.com"
+    + "?cc=" + encodeURIComponent("terry.naber@wesellmore.net")
+    + "&subject=" + encodeURIComponent(subject)
+    + "&body=" + encodeURIComponent(lines.join("\n"));
+
+  status.className = "kit-status show ok";
+  status.textContent = "";
+  var bold = document.createElement("b"); bold.textContent = address;
+  var link = document.createElement("a"); link.href = href; link.textContent = "tap here to open the request";
+  status.appendChild(document.createTextNode("Your email app should now open with your request addressed to James, with Terry copied — just press send there, and your free Buyer's Kit for "));
+  status.appendChild(bold);
+  status.appendChild(document.createTextNode(" will be emailed to " + email + ". If your email app didn't open, "));
+  status.appendChild(link);
+  status.appendChild(document.createTextNode(" or email James directly at jbarnes@nexalending.com with the property address."));
+  window.location.href = href;
+});
+
+applyBaseDefaults();
+recalc();
+</script>
+</body>
+</html>
