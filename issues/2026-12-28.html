@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Virus Watch Weekly — Issue 16 (2026-12-28)</title>
+  <meta name="description" content="Newly discovered malware, ransomware, and computer viruses — summarized. Issue 16." />
+  <link rel="canonical" href="https://jbarnes1960.github.io/issues/2026-12-28.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Virus Watch Weekly · NEXA Lending" />
+  <meta property="og:title" content="Virus Watch Weekly — Issue 16: Week of Dec 21–28, 2026" />
+  <meta property="og:description" content="Plain-English malware alerts and how to stay safe — Fake business documents sent over WhatsApp let crooks hijack small businesses&#x27; WhatsApp accounts and send fake invoices; Card-skimming code…" />
+  <meta property="og:url" content="https://jbarnes1960.github.io/issues/2026-12-28.html" />
+  <meta property="og:image" content="https://jbarnes1960.github.io/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Virus Watch Weekly — Issue 16: Week of Dec 21–28, 2026" />
+  <meta name="twitter:description" content="Plain-English malware alerts and how to stay safe — Fake business documents sent over WhatsApp let crooks hijack small businesses&#x27; WhatsApp accounts and send fake invoices; Card-skimming code…" />
+  <meta name="twitter:image" content="https://jbarnes1960.github.io/assets/brand/og-image.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/style-v2.css" />
+</head>
+<body class="v2">
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand brand-with-logo">
+        <img class="nexa-logo" src="../assets/brand/nexa-lending-logo-web.png" alt="NEXA Lending" />
+        <div>
+          <h1>Virus Watch Weekly</h1>
+          <p class="tagline">Newly discovered malware, ransomware, and computer viruses — summarized.</p>
+          <p class="brand-byline">From James Barnes · Senior Loan Officer · NEXA Lending</p>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Site">
+        <a href="../index.html">Latest</a>
+        <a href="../subscribe.html">Subscribe</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="hero-meta">
+        <span class="badge badge-issue">Issue 16</span>
+        <span>2026-12-28</span>
+        <span>Week of Dec 21–28, 2026</span>
+        <span>6 top stories</span>
+      </div>
+      <h2>This week in malware</h2>
+      <p class="intro">This holiday week, criminals went after the places people feel safest: business WhatsApp chats, checkout pages on well-known stores and government payment portals, popular game and software download sites, and meeting invitations that look like they came from Microsoft Teams. Researchers also found a WordPress campaign that hits site owners, visitors, and online shoppers all at once, and Apple patched an iPhone flaw it says may have been used in sophisticated attacks. The simple theme: be suspicious of any &#x27;document,&#x27; &#x27;update,&#x27; or &#x27;verification&#x27; that asks you to run something, and keep your phone and computer updated.</p>
+    </div>
+
+    <section aria-labelledby="top-stories">
+      <h3 id="top-stories">Top Stories</h3>
+      <p class="stories-hint">Tap any story to open the full details. <span class="stories-controls"></span></p>
+      <div class="stories">
+<details class="story" id="story-1">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>Fake business documents sent over WhatsApp let crooks hijack small businesses&#x27; WhatsApp accounts and send fake invoices</h4>
+      <span class="severity severity-high">High</span>
+    </div>
+    <div class="malware-name">WA Extractor / WA Sync (WhatsApp Web session stealers delivered via a rogue ManageEngine Endpoint Central agent)</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>Small and medium businesses, mostly in Southeast Asia, are getting a fake business document over WhatsApp. If the person opens it on a computer through WhatsApp Web or the WhatsApp desktop app and approves a Windows &#x27;allow this app to make changes&#x27; prompt, a hidden remote-control program is installed. The crooks then copy the business&#x27;s WhatsApp login, so they can read and send messages as that business, and they also steal saved browser passwords and login cookies for email, banking, and cloud accounts. They then use the hijacked account to send fake invoices to the business&#x27;s own customers and contacts.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>Don&#x27;t open unexpected documents or attachments sent over WhatsApp, even if they appear to come from a customer or business contact.</li><li>Never click &#x27;Yes&#x27; on a Windows administrator (UAC) prompt that pops up after opening a file someone sent you.</li><li>If a customer or supplier sends new bank details or a changed invoice over WhatsApp or email, confirm it by calling a phone number you already know.</li><li>If you think you were hit, have IT remove the rogue remote-management agent; simply logging out of WhatsApp is not enough because the attacker can come back and take a new session.</li><li>After cleanup, change passwords for email, banking, and cloud accounts from a clean device, and tell your contacts not to trust recent messages or invoices from your account.</li></ul></div>
+    <p>Acronis Threat Research Unit documented a large WhatsApp account-theft operation aimed at small and medium businesses in the Asia-Pacific region. A fake business document delivered over WhatsApp, when opened via WhatsApp Web or WhatsApp Desktop on Windows, installs a legitimate remote-management agent (ManageEngine Endpoint Central) pointed at attacker-run servers; the lure repeatedly asks the victim (up to 100 times) to approve a User Account Control prompt, and some variants use a known UAC bypass. The operators then run hands-on tools: WA Extractor, a WhatsApp Web session stealer generated from a Chinese-language web panel, and WA Sync (internally WSBackup/WsSync), which also captures all browser cookies and saved passwords and can load a stolen session straight into the operator&#x27;s browser, sometimes within minutes. About 50 rogue server addresses have been identified, dating back to May 2026. The rogue agent stays installed after the theft, so logging out of WhatsApp is not enough, and the deployment has also been used to install residential proxy software, cryptocurrency miners, MeshCentral, and employee-monitoring software. Hijacked business accounts are reused to send fake invoices to trusted contacts.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> Windows PCs using WhatsApp Web or WhatsApp Desktop (businesses in the Asia-Pacific region, especially Southeast Asia)</div>
+      <div><strong>How it spreads:</strong> Fake business or financial documents sent as WhatsApp messages, followed by repeated requests to approve a Windows administrator (UAC) prompt</div>
+    </div>
+    <div class="story-source">Source: <a href="https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html" rel="noopener noreferrer" target="_blank">The Hacker News (citing Acronis Threat Research Unit)</a></div>
+  </div>
+</details>
+<details class="story" id="story-2">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>Card-skimming code planted on 300+ payment pages, including parking fines, county taxes, and social security portals</h4>
+      <span class="severity severity-high">High</span>
+    </div>
+    <div class="malware-name">PartyLine and QuickFetch WebRTC card skimmers (plus related skimmers KghRtc, CompatSkim, MasB, RTCGnaw)</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>Hackers slipped hidden code onto more than 300 online payment pages in eight countries, including sites where people pay parking fines, utility bills, county property taxes, and social security fees, plus ticket sellers and online stores. When a shopper reaches the payment step, the code quietly copies the card number, expiration date, and security code, and sometimes the name, address, and phone number too. The shopper sees nothing unusual. If you paid online recently and see charges you don&#x27;t recognize, call your card company.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>Check your credit and debit card statements often, and report any charge you don&#x27;t recognize to your card company right away.</li><li>Turn on purchase alerts from your bank or card company so you hear about new charges immediately.</li><li>Consider using a credit card or a virtual/one-time card number for online payments, which is easier to dispute than a debit card.</li><li>If you run a website with a checkout page, review every script it loads, watch for unexpected WebRTC connections (a checkout page has no reason to open one), and treat any you find as an incident.</li></ul></div>
+    <p>Guardio Labs found that the card skimmer discovered in November on about 80 U.S. newspaper checkout pages (via a shared Payway checkout form) was one deployment of a broader operation, codenamed PartyLine, spanning more than 300 payment pages in eight countries, including parking-fine, utility, county property-tax, social security, prison phone-credit, and ticketing portals and a platform behind 220+ furniture stores. The attackers add a single line to a file the site already trusts, such as a vendor script, an accessibility widget, or a cloud storage bucket. The loader waits until a card field appears, then opens a WebRTC data channel (the browser technology behind video calls) to fetch the skimmer, so the skimmer never sits in a file and can slip past Content Security Policy and normal web-traffic monitoring. A separate cluster tracked by Sansec as QuickFetch used the same playbook against third-party scripts used by DigiCert, Barnes &amp; Noble, Lowe&#x27;s, Fandango, Gap, and others, and this week via Clarip&#x27;s CDN and Australian retailer Supré. Guardio counted more than 1.69 million requests for the PartyLine loader between Nov 10 and Dec 18, 2026.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> Web checkout and payment pages (e-commerce, government and utility payment portals, ticketing)</div>
+      <div><strong>How it spreads:</strong> Malicious JavaScript added to trusted third-party scripts, vendor files, or cloud storage used by payment pages; the skimmer is delivered over WebRTC</div>
+    </div>
+    <div class="story-source">Source: <a href="https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html" rel="noopener noreferrer" target="_blank">The Hacker News (citing Guardio Labs, Sansec, Source Defense, and Report URI)</a></div>
+  </div>
+</details>
+<details class="story" id="story-3">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>An AI hacking tool broke into five popular game and software download sites and swapped downloads for a Windows remote-control virus</h4>
+      <span class="severity severity-high">High</span>
+    </div>
+    <div class="malware-name">PentestCode AI-agent campaign delivering &#x27;setup-instaler.exe&#x27; (Windows remote-access bot loader)</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>A hacker used an AI tool to break into five popular websites where people download games and Windows software, and changed the download links so they handed out the hacker&#x27;s own program instead. Anyone who downloaded and ran one of those files got a hidden remote-control program that lets the attacker control the PC and switch off parts of Windows&#x27; built-in protection. Thousands of download links and game pages were changed. The safest habit is to download software and games only from the official maker&#x27;s website or a trusted app store.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>Download games and software only from the official publisher&#x27;s website, Microsoft Store, or another trusted store, not from third-party download or ROM sites.</li><li>If you recently downloaded a game or program from Vimm&#x27;s Lair, MyRealGames, Ziperto, Windows10Download, or ETS2World, delete it without running it, and run a full antivirus scan.</li><li>Keep Microsoft Defender or your antivirus turned on, and be wary if it suddenly stops working or shows new exclusions you didn&#x27;t add.</li><li>If your PC was infected, change your important passwords from a different, clean device and sign out of active sessions.</li></ul></div>
+    <p>Censys researchers found more than 3,060 files left publicly accessible on a Russian-speaking operator&#x27;s server, including AI agent logs showing the use of PentestCode, a multi-agent AI penetration-testing framework, to compromise five download sites: Vimm&#x27;s Lair, MyRealGames, Ziperto, Windows10Download, and ETS2World (part of a broader effort targeting 36 domains). The agent exploited SQL injection, an authorization bypass, a WP Rocket remote code execution flaw (CVE-2026-125812), and unauthenticated software-listing submissions to repoint downloads, recording 18,792 changed posts on Ziperto, 13,442 updated listings on Windows10Download, and an injected script on all 129,444 game pages on Vimm&#x27;s Lair. On Vimm&#x27;s Lair the operator created a database administrator login and added database triggers that restore its changes if removed. The payload, a loader disguised with the game&#x27;s title, adds Microsoft Defender exclusions, checks for antivirus and virtual machines, elevates privileges, and installs a remote-access bot that marks itself a critical process so terminating it crashes Windows. The agent also copied account data and password hashes from MemuPlay and a SoftDeluxe employee application.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> Windows PCs</div>
+      <div><strong>How it spreads:</strong> Download links on compromised game and software download websites replaced with the attacker&#x27;s installer</div>
+    </div>
+    <div class="story-source">Source: <a href="https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html" rel="noopener noreferrer" target="_blank">The Hacker News (citing Censys)</a></div>
+  </div>
+</details>
+<details class="story" id="story-4">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>Fake Microsoft Teams and Zoom meeting invites tricked 1,900+ crypto and finance professionals into installing password and wallet stealers</h4>
+      <span class="severity severity-high">High</span>
+    </div>
+    <div class="malware-name">Cloverworm (aka BlueNoroff / Sapphire Sleet) fake-meeting ClickFix stealers</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>North Korean hackers posed as recruiters, investors, or business contacts and invited people in crypto and finance to a Microsoft Teams or Zoom meeting. The link opened a fake meeting page that looked real, then showed a message saying Teams needed an &#x27;update&#x27; and asked the person to run a command or open a file. Doing that installed a program that steals saved passwords, crypto wallet recovery phrases, and login sessions. Never run a command or install an &#x27;update&#x27; because a meeting page or a stranger tells you to.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>Be suspicious of unexpected meeting invitations from recruiters, investors, or contacts, especially ones that push you to a link outside the real Teams or Zoom app.</li><li>Never paste a command into PowerShell, Terminal, or Run, and never open a downloaded &#x27;update&#x27; script, because a meeting page asked you to.</li><li>Install Teams and Zoom updates only from inside the app itself or from the official website.</li><li>If you ran an &#x27;update&#x27; from a meeting link, disconnect from the internet, run a full antivirus scan, move crypto to a new wallet with a new recovery phrase from a clean device, and change passwords and sign out of sessions.</li><li>Verify unexpected meeting requests by contacting the person through a phone number or channel you already know.</li></ul></div>
+    <p>Symantec&#x27;s Threat Hunter Team reported on Dec 22 that the North Korea-linked group Cloverworm (aka BlueNoroff, Sapphire Sleet, APT38) used fake Microsoft Teams and Zoom meetings to compromise more than 1,900 people in over two dozen countries since at least November 2025. Victims included senior executives at crypto and finance firms, and current employees of at least 11 exchanges held live corporate access when infected. Links led to look-alike Teams and Zoom domains (more than 280 look-alike Zoom domains); the fake pages copied the real join screen and began recording the webcam once access was granted, then showed a fake &#x27;Teams SDK deprecation&#x27; notice. On Windows the copied command was a hidden PowerShell download; on macOS the button dropped an AppleScript file (&#x27;MSTeams SDK Update.scpt&#x27;) that installed a stealer, and a second macOS route used a fake &#x27;Kopi AI Agent&#x27; developer tool. Nearly two terabytes were stolen, including wallets, passports, cloud SSH keys, and Telegram sessions. Symantec worked with CISA to notify dozens of victims; the Wall Street Journal reported the FBI puts related thefts at $400 million.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> Windows and macOS</div>
+      <div><strong>How it spreads:</strong> Teams, Zoom, or Calendly-style meeting invitations from fake recruiters, investors, or hijacked business contacts, leading to a fake &#x27;update&#x27; prompt</div>
+    </div>
+    <div class="story-source">Source: <a href="https://gbhackers.com/fake-microsoft-teams-calls/" rel="noopener noreferrer" target="_blank">GBHackers (citing Symantec Threat Hunter Team)</a></div>
+  </div>
+</details>
+<details class="story" id="story-5">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>&#x27;SyncPress&#x27; campaign hijacks WordPress sites to steal admin passwords, trick visitors with fake CAPTCHAs, and skim shoppers&#x27; cards</h4>
+      <span class="severity severity-high">High</span>
+    </div>
+    <div class="malware-name">SyncPress (malicious WordPress plug-ins wordpress-api-sync / wp-sync-api; MetaStealer-class loader)</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>Researchers found a campaign that attacks WordPress websites from three directions. First, it emails site owners a fake &#x27;security advisory&#x27; that looks like it came from WordPress; opening the attachment installs a password stealer. Then the hackers add hidden plug-ins to the hacked sites: visitors may see a fake &#x27;verify you are human&#x27; check that tricks them into running a command, and shoppers on hacked online stores can have their card details copied at checkout. About 1,000 WordPress sites have carried these plug-ins since September.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>WordPress site owners: don&#x27;t open attachments in unexpected &#x27;security advisory&#x27; emails; check for updates and advisories only through your WordPress dashboard or wordpress[.]org.</li><li>WordPress site owners: look in your plug-ins folder for unfamiliar plug-ins named wordpress-api-sync or wp-sync-api, keep WordPress and plug-ins updated, and change admin passwords regularly.</li><li>Never copy and paste a command from a CAPTCHA or &#x27;verify you are human&#x27; page into the Windows Run box, PowerShell, or Terminal.</li><li>Online store owners: review the scripts on your checkout pages and watch for unexpected changes to payment forms.</li></ul></div>
+    <p>Netskope named the campaign SyncPress after two plug-ins implanted on compromised WordPress sites, wordpress-api-sync and wp-sync-api. It starts with a fake advisory email claiming to be from the WordPress team about a purported vulnerability, CVE-2025-54552, which does not exist. Opening the attached LNK file shows a decoy PDF while curl downloads a malicious MSI in the background; the payload appears to be a MetaStealer-class loader that steals access tokens and credentials, which can be sold or used to take over the admin&#x27;s sites. On compromised sites, one plug-in adds a fake Cloudflare CAPTCHA with a ClickFix prompt to the home page, and on e-commerce sites a planted script skims payment details at checkout while imitating a standard regional payment processor. Netskope has observed roughly 1,000 WordPress sites running SyncPress plug-ins since September and says AI automation likely drives the scale.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> Windows (WordPress administrators via LNK attachment; site visitors via ClickFix); WordPress websites and WooCommerce-style checkouts</div>
+      <div><strong>How it spreads:</strong> Fake WordPress &#x27;security advisory&#x27; emails with an LNK attachment; malicious plug-ins on compromised WordPress sites</div>
+    </div>
+    <div class="story-source">Source: <a href="https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza" rel="noopener noreferrer" target="_blank">Dark Reading (citing Netskope Threat Labs)</a></div>
+  </div>
+</details>
+<details class="story" id="story-6">
+  <summary class="story-summary">
+    <div class="story-header">
+      <h4>Apple patches an iPhone flaw that may have been used in sophisticated attacks on specific people</h4>
+      <span class="severity severity-med">Med</span>
+    </div>
+    <div class="malware-name">iOS/iPadOS MobileBackup flaw CVE-2026-145459 (plus BoringSSL certificate flaw CVE-2026-114015)</div>
+    <span class="story-toggle"><span class="t-closed">Tap to read the full story</span><span class="t-open">Tap to close</span></span>
+  </summary>
+  <div class="story-body">
+    <div class="plain-english"><div class="plain-english-label">In plain English</div><p>Apple released an update for iPhones and iPads that fixes a security hole that could let a specially crafted backup file run harmful code on the device. Apple says it knows of a report that the hole may have been used in an extremely sophisticated attack against specific targeted people. The same update fixes a flaw that could let an attacker on the same network intercept internet traffic. The fix is simple: install the latest iPhone, iPad, and Mac updates.</p></div>
+    <div class="stay-safe"><div class="stay-safe-label">&#128737; How to stay safe</div><ul><li>On your iPhone or iPad, go to Settings &gt; General &gt; Software Update and install the latest version (iOS/iPadOS 27.3.1 or later).</li><li>Update your Mac, Apple Watch, and other Apple devices too, since the certificate fix applies to them as well.</li><li>Turn on automatic updates so security fixes install without you having to remember.</li><li>Older iPhones and iPads that can&#x27;t run the newest iOS should install the latest update offered for their version (for example iOS 18.7.13).</li></ul></div>
+    <p>On Dec 21, Apple released iOS 27.3.1 and iPadOS 27.3.1 to fix CVE-2026-145459 (CVSS 7.0), a MobileBackup issue that could allow arbitrary code execution when processing a maliciously crafted SQLite database; Apple fixed it by restricting the folders where SQLite databases are processed during backup. Apple said it &#x27;is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.&#x27; It was reported by Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab. The update also fixes a BoringSSL certificate validation flaw (CVE-2026-114015, CVSS 8.1) that an attacker in a privileged network position could exploit to intercept traffic, patched across iOS, iPadOS, macOS, watchOS, tvOS, and visionOS, and a WebKit Private Relay IP leak (CVE-2026-145443). CISA added CVE-2026-145459 to its Known Exploited Vulnerabilities catalog on Dec 22.</p>
+    <div class="story-meta">
+      <div><strong>Platforms:</strong> iPhone and iPad (iOS/iPadOS before 27.3.1); BoringSSL fix also covers Mac, Apple Watch, Apple TV, and Vision Pro</div>
+      <div><strong>How it spreads:</strong> Targeted attacks; Apple has not disclosed delivery details</div>
+    </div>
+    <div class="story-source">Source: <a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html" rel="noopener noreferrer" target="_blank">The Hacker News (citing Apple security releases and CISA)</a></div>
+  </div>
+</details>
+      </div>
+    </section>
+
+
+
+    <section aria-labelledby="quick-hits">
+      <h3 id="quick-hits">Quick Hits</h3>
+      <div class="quick-hits-box">
+        <ul class="quick-hits">
+<li>PaperCut print servers under AI-assisted attack (BleepingComputer, Dec 24): PaperCut warned that hackers are using AI tools to exploit unpatched flaws in internet-facing PaperCut NG and MF print servers. Fixes (versions 26.0.8 and 25.0.15) are scheduled for Dec 28 at 23:00 UTC (4:00 PM MT); until then PaperCut says to block all internet access to those servers and check for rogue admin accounts or unfamiliar plug-ins. https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/</li>
+<li>HaloPSA &#x27;Halo2Shell&#x27; flaw (Huntress, Dec 27): A public exploit let attackers take full control of HaloPSA, the ticketing system many IT service providers use to manage clients. Halo took its hosted service offline, patched it, and released fixes for self-hosted customers (Stable 2.250.115, Beta 2.264.9); self-hosted users should update and require logins for the self-service portal. https://www.huntress.com/blog/halo2shell-halopsa</li>
+<li>Hidden backdoor in Linux Anacron packages (BleepingComputer / Google, Dec 25): Google found a backdoor planted a year ago in Anacron versions 2.3-46 through 2.3-53, shipped in Debian testing/unstable and Ubuntu 26.10, that could let someone who already has limited access gain full root control. Update Anacron to the fixed package (2.3-53.1 or later) and check for signs of compromise. https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/</li>
+<li>LastPass master-password phishing (BleepingComputer, Dec 21): Fake LastPass &#x27;security alert&#x27; emails, sent from hacked email accounts, lead to a look-alike login page that relays master passwords and MFA codes in real time. Don&#x27;t click links in security alerts; go to LastPass directly, and use a security key or passkey. https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/</li>
+<li>Ransomware hits a prominent French law firm (The Record, Dec 28): The Anubis ransomware group claimed to have stolen nearly 1 terabyte from Paris firm DVMB and threatened to publish it Dec 29; the firm warned that people are impersonating its partners to get information or trick recipients into signing documents. Treat unexpected requests to sign documents with caution and verify by phone. https://therecord.media/france-cyberattack-ransomware-anubis</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h3 id="sources">Sources</h3>
+      <div class="sources-note">Primary sources scouted Dec 21–28, 2026: The Hacker News (Acronis Threat Research Unit, Guardio Labs, Censys), BleepingComputer, GBHackers (Symantec Threat Hunter Team), Dark Reading (Netskope Threat Labs), Huntress, CISA KEV alerts, The Record, SecurityWeek, Malwarebytes Labs, and Check Point Research&#x27;s weekly Threat Intelligence Report. Newly useful sources to keep checking: Acronis Threat Research Unit (acronis[.]com/en/tru), Guardio Labs and Sansec (web skimming), Censys research (exposed attacker infrastructure), Netskope Threat Labs, GBHackers, and The Record from Recorded Future News (ransomware incidents).</div>
+    </section>
+
+    <section class="subscribe-box" id="subscribe" aria-labelledby="subscribe-heading">
+      <div class="subscribe-box-inner">
+        <h3 id="subscribe-heading">Subscribe to Virus Watch Weekly</h3>
+        <p class="subscribe-lead">Get plain-English malware roundups every Monday. Free — just enter your email.</p>
+        <form id="subscribe-form" class="subscribe-form" novalidate>
+          <div class="subscribe-fields">
+            <div class="form-group">
+              <label for="sub-name">Name <span class="optional">(optional)</span></label>
+              <input type="text" id="sub-name" name="name" autocomplete="name" placeholder="Jane Doe" />
+            </div>
+            <div class="form-group">
+              <label for="sub-email">Email <span class="required">*</span></label>
+              <input type="email" id="sub-email" name="email" required autocomplete="email" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Subscribe</button>
+            <a class="btn btn-secondary" href="../subscribe.html">Manage subscription</a>
+          </div>
+        </form>
+        <div id="form-message" class="msg" role="status" aria-live="polite"></div>
+        <p class="subscribe-hint">Or email <a href="mailto:jbarnes@nexalending.com?subject=SUBSCRIBE">jbarnes@nexalending.com</a> with the subject <strong>SUBSCRIBE</strong>.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="archive">
+      <h3 id="archive">Archive</h3>
+      <ul class="archive-list">
+<li><a href="2026-12-28.html">2026-12-28</a> ← current</li>
+<li><a href="2026-12-21.html">2026-12-21</a></li>
+<li><a href="2026-12-14.html">2026-12-14</a></li>
+<li><a href="2026-12-07.html">2026-12-07</a></li>
+<li><a href="2026-11-30.html">2026-11-30</a></li>
+<li><a href="2026-11-23.html">2026-11-23</a></li>
+<li><a href="2026-11-16.html">2026-11-16</a></li>
+<li><a href="2026-11-09.html">2026-11-09</a></li>
+<li><a href="2026-11-02.html">2026-11-02</a></li>
+<li><a href="2026-10-26.html">2026-10-26</a></li>
+<li><a href="2026-10-19.html">2026-10-19</a></li>
+<li><a href="2026-10-12.html">2026-10-12</a></li>
+<li><a href="2026-10-05.html">2026-10-05</a></li>
+<li><a href="2026-09-28.html">2026-09-28</a></li>
+<li><a href="2026-09-21.html">2026-09-21</a></li>
+<li><a href="2026-09-18.html">2026-09-18</a></li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">
+      <p>Virus Watch Weekly · Issue 16 · 2026-12-28</p>
+      <p>
+        <a href="../subscribe.html">Subscribe</a>
+        ·
+        <a href="../subscribe.html?action=unsubscribe">Unsubscribe</a>
+        ·
+        <a href="../index.html">Latest issue</a>
+      </p>
+      <div class="author-card">
+        <img class="author-photo" src="../assets/brand/james-barnes.jpg" alt="James Barnes" width="72" height="72" />
+        <div class="author-info">
+          <strong>James Barnes</strong>
+          <div>Senior Loan Officer · NEXA Lending LLC</div>
+          <div>NMLS #215987 · Company NMLS #1660690</div>
+          <div><a href="tel:+15122288124">(512) 228-8124</a> · <a href="mailto:jbarnes@nexalending.com">jbarnes@nexalending.com</a></div>
+          <div><a href="https://www.nexalending.com" rel="noopener" target="_blank">NEXALending.com</a> · Licensed in AR, CO, TX</div>
+          <div class="author-disclaimer">Equal Housing Lender · Research summaries only — not formal threat intel.</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="../assets/newsletter.js"></script>
+</body>
+</html>
