@@ -42,9 +42,11 @@ input:focus,select:focus{outline:2px solid #1a4fa0;border-color:#1a4fa0}
 .req{color:#c0392b}
 .note{font-size:13px;color:#55657a;margin:10px 0 0}
 .warn{background:#eef4ff;border-left:4px solid #1a4fa0;padding:12px 14px;border-radius:0 8px 8px 0;margin:14px 0 0;font-size:14px;color:#1d2a3a}
-#gateErr,#searchErr{display:none;color:#c0392b;margin-top:10px;font-size:14px;font-weight:bold}
-.tools{display:none}
-.tools.on{display:block}
+#signupErr{display:none;color:#c0392b;margin-top:10px;font-size:14px;font-weight:bold}
+#signupThanks{display:none;margin:10px 0 0;color:#0e7a4f;font-weight:bold}
+.signup-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.signup-row input{flex:1 1 240px}
+.signup-row .btn{flex:0 0 auto}
 .filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-top:12px}
 .filters .grow{flex:1 1 260px}
 .chk{display:flex;gap:8px;align-items:center;font-weight:normal;color:#1d2a3a;margin:0}
@@ -104,26 +106,6 @@ footer{background:linear-gradient(135deg,#071d42,#0b2a5b);border-top:4px solid #
     <p>Verify before you rely on it. Phone numbers, emails, managers, and ordering portals change. Confirm with the association, the manager, the title company, or the seller’s disclosure before you order documents or advise a client. This directory is refreshed quarterly.</p>
   </div>
 
-  <section class="card" id="gate">
-    <h2>Enter your name and email to use the directory</h2>
-    <p class="sub">Same contact gate the other Realtor Toolkit tools use. Your name and email go to James’s team so he knows which partners are using the directory.</p>
-    <form id="gateForm" novalidate>
-      <div class="fg">
-        <div>
-          <label for="g_name">Your name <span class="req">*</span></label>
-          <input id="g_name" name="name" required autocomplete="name">
-        </div>
-        <div>
-          <label for="g_email">Email <span class="req">*</span></label>
-          <input id="g_email" type="email" name="email" required autocomplete="email">
-        </div>
-      </div>
-      <p style="margin:16px 0 0"><button class="btn go" type="submit" id="gateBtn">Open the directory</button></p>
-      <div id="gateErr" role="alert"></div>
-      <p class="note">Required to see search results. Prefer to talk? <a href="tel:+15122288124">Call James at (512) 228-8124</a>.</p>
-    </form>
-  </section>
-
   <div class="tools" id="tools">
     <section class="card">
       <h2>Search by association or management company</h2>
@@ -163,6 +145,25 @@ footer{background:linear-gradient(135deg,#071d42,#0b2a5b);border-top:4px solid #
       <div id="results" class="results" aria-live="polite"></div>
     </section>
   </div>
+
+  <section class="card" id="updates">
+    <form id="updateForm" action="https://formsubmit.co/jbarnes%2Bmarketing@mail.grokbot.com" method="POST" novalidate>
+      <input type="hidden" name="form_name" value="HOA Directory update signup">
+      <input type="hidden" name="_subject" id="updateSubj" value="HOA Directory update signup">
+      <input type="hidden" name="_cc" value="jbarnes@nexalending.com">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="page_url" value="https://jbarnes1960.github.io/realtor-toolkit/hoa-directory/">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <label for="u_email">Want updates when the directory refreshes? Leave your email.</label>
+      <div class="signup-row">
+        <input id="u_email" type="email" name="email" autocomplete="email" placeholder="you@example.com">
+        <button class="btn go" type="submit" id="updateBtn">Send</button>
+      </div>
+      <div id="signupErr" role="alert"></div>
+      <p id="signupThanks">You're on the list for HOA Directory refresh updates.</p>
+    </form>
+  </section>
 </main>
 <footer>
   <div class="wrap">
@@ -190,7 +191,7 @@ footer{background:linear-gradient(135deg,#071d42,#0b2a5b);border-top:4px solid #
 <script>
 (function(){
 var DATA_URL='Colorado_Springs_HOAs_Directory.csv';
-var rows=[], unlocked=false, formLeadSent=false;
+var rows=[];
 var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function $(id){return document.getElementById(id);}
@@ -258,39 +259,45 @@ function linkOrText(value, kind){
   return esc(raw);
 }
 
-function sendFormLead(pageName, fields){
-  try{
-    var name=String((fields&&fields.name)||'').trim();
-    var email=String((fields&&fields.email)||'').trim();
-    if(!name||!EMAIL_RE.test(email)) return Promise.resolve(null);
-    var body={form_name:'Form Lead – '+pageName,name:name,email:email,phone:'',property_address:'',page_url:location.href,_subject:'Form Lead: '+pageName+' – '+name,_cc:'jbarnes@nexalending.com',_template:'table',_captcha:'false'};
-    return fetch('https://formsubmit.co/ajax/jbarnes%2Bmarketing@mail.grokbot.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {};});}).catch(function(){return null;});
-  }catch(e){return Promise.resolve(null);}
-}
-
-function showGateErr(msg){
-  var el=$('gateErr'); el.style.display='block'; el.textContent=msg;
-}
-function unlock(){
-  unlocked=true;
-  $('gate').style.display='none';
-  $('tools').classList.add('on');
-  if(!formLeadSent){
-    formLeadSent=true;
-    sendFormLead('Colorado Springs Condo & HOA Directory',{name:$('g_name').value,email:$('g_email').value});
-  }
-  render();
-  $('q').focus();
-}
-
-$('gateForm').addEventListener('submit', function(ev){
+$('updateForm').addEventListener('submit', function(ev){
   ev.preventDefault();
-  var name=($('g_name').value||'').trim();
-  var email=($('g_email').value||'').trim();
-  if(name.length<2){showGateErr('Please enter your name.'); $('g_name').focus(); return;}
-  if(!EMAIL_RE.test(email)){showGateErr('Please enter a valid email.'); $('g_email').focus(); return;}
-  $('gateErr').style.display='none';
-  unlock();
+  var email=($('u_email').value||'').trim();
+  var err=$('signupErr');
+  if(!EMAIL_RE.test(email)){
+    err.style.display='block';
+    err.textContent='Please enter a valid email.';
+    $('u_email').focus();
+    return;
+  }
+  err.style.display='none';
+  $('updateSubj').value='HOA Directory update signup – '+email;
+  var btn=$('updateBtn');
+  btn.disabled=true;
+  btn.textContent='Sending…';
+  var body={
+    form_name:'HOA Directory update signup',
+    email:email,
+    signup_type:'HOA Directory update signup',
+    page_url:location.href,
+    _subject:'HOA Directory update signup – '+email,
+    _cc:'jbarnes@nexalending.com',
+    _template:'table',
+    _captcha:'false'
+  };
+  fetch('https://formsubmit.co/ajax/jbarnes%2Bmarketing@mail.grokbot.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){return r.json().catch(function(){return {};});})
+    .then(function(d){
+      if(d&&(d.success===true||d.success==='true')){
+        $('updateForm').querySelector('.signup-row').style.display='none';
+        $('signupThanks').style.display='block';
+      } else throw new Error(d&&d.message);
+    })
+    .catch(function(){
+      btn.disabled=false;
+      btn.textContent='Send';
+      err.style.display='block';
+      err.innerHTML='Sorry, that didn\'t go through. Please try again, or email <a href="mailto:jbarnes+marketing@mail.grokbot.com">jbarnes@nexalending.com</a>.';
+    });
 });
 
 function isActive(r){return /^Section /.test(r.section);}
@@ -322,7 +329,6 @@ function currentQuery(){
 }
 
 function render(){
-  if(!unlocked) return;
   var q=currentQuery();
   var type=$('typeFilter').value;
   var includeAppendix=$('includeAppendix').checked;
@@ -372,7 +378,7 @@ fetch(DATA_URL).then(function(r){ if(!r.ok) throw new Error('Could not load dire
   var active=rows.filter(isActive).length;
   $('countNote').textContent=active+' active associations loaded. '+rows.length+' total listings in the source file.';
   if(active!==575) $('countNote').textContent+=' Expected 575 active associations.';
-  if(unlocked) render();
+  render();
 }).catch(function(){
   $('countNote').textContent='The directory file could not be loaded. Refresh the page, or call James at (512) 228-8124.';
 });
