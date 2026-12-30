@@ -4,7 +4,7 @@ var FILES={CS:"map-colorado-springs.json", AU:"map-austin.json"};
 var cache={};
 var area="CS";
 var view=null, fit=null, size={w:520,h:560};
-var data=null, selectedId=null, selectedName="", drag=null;
+var data=null, selectedId=null, selectedName="", selectedArea="", drag=null;
 var box, svg, statusEl, detailEl;
 var matchNames=null;
 
@@ -19,8 +19,11 @@ function normName(s){
 }
 function currentArea(){
   var st=window.__hoa && window.__hoa.state;
-  if(st && (st.area==="CS" || st.area==="AU")) return st.area;
+  if(st && (st.area==="CS" || st.area==="AU" || st.area==="both")) return st.area;
   return area;
+}
+function matchKey(areaKey, name){
+  return String(areaKey||"")+"|"+normName(name);
 }
 function matchingRecords(){
   if(window.__hoa && window.__hoa.searchResults) return window.__hoa.searchResults();
@@ -30,7 +33,7 @@ function refreshMatches(){
   var recs=matchingRecords();
   var set={};
   recs.forEach(function(r){
-    if(r.a===area) set[normName(r.n)]=r;
+    if(area==="both" || r.a===area) set[matchKey(r.a, r.n)]=r;
   });
   matchNames=set;
 }
@@ -39,7 +42,7 @@ function visibleAssocs(){
   return (data.assoc||[]).filter(function(a){
     if(a.lat==null || a.lng==null) return false;
     if(!matchNames) return true;
-    return !!matchNames[normName(a.name)];
+    return !!matchNames[matchKey(a.area, a.name)];
   });
 }
 function computeFit(pts){
@@ -85,10 +88,12 @@ function pathOf(pts, close){
   }
   return close?s+"Z":s;
 }
-function findAssoc(name){
+function findAssoc(name, areaKey){
   var want=normName(name);
   var list=(data && data.assoc)||[];
-  for(var i=0;i<list.length;i++) if(normName(list[i].name)===want) return list[i];
+  for(var i=0;i<list.length;i++){
+    if(normName(list[i].name)===want && (!areaKey || list[i].area===areaKey)) return list[i];
+  }
   return null;
 }
 function polysFor(id){
@@ -148,7 +153,7 @@ function draw(){
   });
   svg.setAttribute("viewBox","0 0 "+size.w+" "+size.h);
   svg.innerHTML=html;
-  var label=area==="CS"?"Colorado Springs":"Austin area";
+  var label=area==="CS"?"Colorado Springs":(area==="AU"?"Austin area":"Colorado Springs and Austin area");
   statusEl.textContent=label+": "+vis.length+" matching mapped HOA"+(vis.length===1?"":"s")+" shown. Roads and city lines are the basemap. Subdivision polygons and points are approximate. Confirm coverage with the title company or the seller’s disclosure.";
 }
 function resize(){
@@ -158,14 +163,44 @@ function resize(){
   svg.style.height=size.h+"px";
   draw();
 }
-function loadArea(next, keepView){
-  area=next;
-  var file=FILES[area];
-  statusEl.textContent="Loading map…";
-  var ready=cache[area]?Promise.resolve(cache[area]):fetch(file).then(function(r){
+function fetchMap(key){
+  if(cache[key]) return Promise.resolve(cache[key]);
+  return fetch(FILES[key]).then(function(r){
     if(!r.ok) throw new Error("map");
     return r.json();
-  }).then(function(json){ cache[area]=json; return json; });
+  }).then(function(json){ cache[key]=json; return json; });
+}
+function stampMap(json, areaKey){
+  return {
+    assoc:(json.assoc||[]).map(function(a){
+      var copy={}, k;
+      for(k in a) if(Object.prototype.hasOwnProperty.call(a,k)) copy[k]=a[k];
+      copy.area=areaKey;
+      copy.id=areaKey+":"+a.id;
+      return copy;
+    }),
+    polys:(json.polys||[]).map(function(p){
+      return {a:areaKey+":"+p.a, rings:p.rings};
+    }),
+    roads:json.roads||[],
+    city:json.city||[]
+  };
+}
+function mergeMaps(cs, au){
+  var left=stampMap(cs,"CS"), right=stampMap(au,"AU");
+  return {
+    assoc:left.assoc.concat(right.assoc),
+    polys:left.polys.concat(right.polys),
+    roads:left.roads.concat(right.roads),
+    city:left.city.concat(right.city)
+  };
+}
+function loadArea(next, keepView){
+  area=next;
+  statusEl.textContent="Loading map…";
+  var ready=next==="both"
+    ? Promise.all([fetchMap("CS"), fetchMap("AU")]).then(function(pair){ return mergeMaps(pair[0], pair[1]); })
+    : fetchMap(next).then(function(json){ return stampMap(json, next); });
   return ready.then(function(json){
     data=json;
     if(!keepView) view=null;
@@ -202,11 +237,12 @@ function showDetail(rec){
 function focusRecord(rec, fromMap){
   if(!rec) return;
   selectedName=rec.n;
-  var nextArea=rec.a==="AU"?"AU":"CS";
-  var switched=nextArea!==area || !data;
-  var go=switched?loadArea(nextArea, false):Promise.resolve();
+  selectedArea=rec.a;
+  var next=currentArea();
+  var switched=next!==area || !data;
+  var go=switched?loadArea(next, false):Promise.resolve();
   go.then(function(){
-    var assoc=findAssoc(rec.n);
+    var assoc=findAssoc(rec.n, rec.a);
     selectedId=assoc?assoc.id:null;
     if(assoc) zoomToAssoc(assoc);
     else draw();
@@ -217,19 +253,17 @@ function focusRecord(rec, fromMap){
 }
 function syncFromSearch(){
   var next=currentArea();
-  var st=window.__hoa && window.__hoa.state;
-  if(st && st.area==="both") next=area || "CS";
   var switched=next!==area || !data;
   var go=switched?loadArea(next, false):Promise.resolve();
   go.then(function(){
     var selected=null;
     if(selectedName){
       var recs=matchingRecords();
-      selected=recs.filter(function(r){return r.n===selectedName && r.a===area;})[0]||null;
-      if(!selected){ selectedId=null; selectedName=""; showDetail(null); }
+      selected=recs.filter(function(r){return r.n===selectedName && r.a===selectedArea;})[0]||null;
+      if(!selected){ selectedId=null; selectedName=""; selectedArea=""; showDetail(null); }
     }
     if(selected){
-      var assoc=findAssoc(selected.n);
+      var assoc=findAssoc(selected.n, selected.a);
       selectedId=assoc?assoc.id:null;
       if(assoc) zoomToAssoc(assoc);
       else { view=null; draw(); }
@@ -254,7 +288,7 @@ function bind(){
   if(!box) return;
   $("hoaMapZoomIn").addEventListener("click", function(){ zoomBy(1.5); });
   $("hoaMapZoomOut").addEventListener("click", function(){ zoomBy(1/1.5); });
-  $("hoaMapReset").addEventListener("click", function(){ view=null; selectedId=null; selectedName=""; showDetail(null); draw(); });
+  $("hoaMapReset").addEventListener("click", function(){ view=null; selectedId=null; selectedName=""; selectedArea=""; showDetail(null); draw(); });
   box.addEventListener("pointerdown", function(e){
     if(e.target.closest && e.target.closest(".hoa-map-zoom")) return;
     drag={x:e.clientX, y:e.clientY, cx:(view||fit).cx, cy:(view||fit).cy, moved:false};
@@ -282,9 +316,9 @@ function bind(){
       var id=pin.getAttribute("data-id");
       var assoc=((data && data.assoc)||[]).filter(function(a){return a.id===id;})[0];
       if(!assoc) return;
-      var rec=matchNames && matchNames[normName(assoc.name)];
+      var rec=matchNames && matchNames[matchKey(assoc.area, assoc.name)];
       if(!rec && window.__hoa && window.__hoa.recs){
-        rec=window.__hoa.recs.filter(function(r){return r.a===area && normName(r.n)===normName(assoc.name);})[0];
+        rec=window.__hoa.recs.filter(function(r){return r.a===assoc.area && normName(r.n)===normName(assoc.name);})[0];
       }
       if(rec) focusRecord(rec, true);
       return;
@@ -296,6 +330,9 @@ function bind(){
   });
   window.addEventListener("resize", resize);
   window.__hoaMapSync=syncFromSearch;
+  window.__hoaMapClear=function(){
+    view=null; selectedId=null; selectedName=""; selectedArea=""; showDetail(null);
+  };
   window.__hoaMapFocus=function(index){
     var rec=window.__hoa && window.__hoa.recs && window.__hoa.recs[index];
     if(rec) focusRecord(rec, false);
