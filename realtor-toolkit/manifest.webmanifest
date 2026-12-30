@@ -1,0 +1,18 @@
+{
+  "name": "Realtor Toolkit",
+  "short_name": "Realtor Toolkit",
+  "description": "Marketing and loan tools from James Barnes, Nexa Lending.",
+  "start_url": "/realtor-toolkit/",
+  "scope": "/realtor-toolkit/",
+  "display": "standalone",
+  "background_color": "#0b2a5b",
+  "theme_color": "#0b2a5b",
+  "icons": [
+    {
+      "src": "/realtor-toolkit/assets/realtor-toolkit-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
