@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latest Monthly Market Snapshot | James Barnes, Nexa Lending</title>
+<meta name="description" content="The newest published Monthly Market Snapshot for Central Texas and Colorado Springs.">
+<link rel="canonical" href="https://jbarnes1960.github.io/monthly-market-snapshot/">
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1d2a3a;background:#f4f6fb;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 40px}
+h1{color:#0b2a5b;font-size:28px;margin:0 0 8px}
+p{margin:0 0 14px}
+.card{background:#fff;border:1px solid #d6dce8;border-radius:12px;padding:18px 20px;margin:14px 0}
+.card h2{margin:0 0 6px;color:#0b2a5b;font-size:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+a.btn{display:inline-block;background:#0e7a4f;color:#fff;font-weight:bold;text-decoration:none;padding:10px 14px;border-radius:8px}
+a.btn.alt{background:#1a4fa0}
+.note{color:#55657a;font-size:14px}
+footer{margin-top:24px;color:#55657a;font-size:13px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="note"><a href="/realtor-toolkit/#doc-mms">Realtor Toolkit</a></p>
+<h1>Latest Monthly Market Snapshot</h1>
+<p id="status">Looking up the newest published report…</p>
+<div id="reports"></div>
+<p class="note">Each month is published as <code>monthly-market-snapshot/YYYY-MM/</code> with <code>texas.html</code> and <code>colorado.html</code>. This page checks those dated folders from the current month backward and opens the newest one. The Realtor Toolkit button always points here, so a new month does not require a card edit.</p>
+<footer>© 2026 James Barnes. All rights reserved.</footer>
+</main>
+<script>
+(function(){
+  var statusEl = document.getElementById("status");
+  var reportsEl = document.getElementById("reports");
+  var editions = [
+    {file: "texas.html", pdf: "texas.pdf", label: "Central Texas"},
+    {file: "colorado.html", pdf: "colorado.pdf", label: "Colorado Springs"}
+  ];
+  function monthKey(date){
+    return date.getUTCFullYear() + "-" + String(date.getUTCMonth() + 1).padStart(2, "0");
+  }
+  function monthLabel(key){
+    var parts = key.split("-");
+    var date = new Date(Date.UTC(+parts[0], +parts[1] - 1, 1));
+    return date.toLocaleString("en-US", {month: "long", year: "numeric", timeZone: "UTC"});
+  }
+  function exists(url){
+    return fetch(url, {method: "GET", cache: "no-store"}).then(function(res){ return res.ok; }).catch(function(){ return false; });
+  }
+  function findLatest(offset){
+    if (offset > 36) return Promise.resolve(null);
+    var date = new Date();
+    date = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() - offset, 1));
+    var key = monthKey(date);
+    return Promise.all(editions.map(function(ed){
+      return exists(key + "/" + ed.file).then(function(ok){ return ok ? ed : null; });
+    })).then(function(found){
+      var present = found.filter(Boolean);
+      if (present.length) return {key: key, editions: present};
+      return findLatest(offset + 1);
+    });
+  }
+  findLatest(0).then(function(latest){
+    if (!latest) {
+      statusEl.textContent = "No published Monthly Market Snapshot was found.";
+      return;
+    }
+    statusEl.textContent = "Newest published report: " + monthLabel(latest.key) + ".";
+    latest.editions.forEach(function(ed){
+      var card = document.createElement("section");
+      card.className = "card";
+      card.innerHTML = "<h2>" + ed.label + "</h2><p>" + monthLabel(latest.key) + " Monthly Market Snapshot.</p>";
+      var btns = document.createElement("div");
+      btns.className = "btns";
+      var open = document.createElement("a");
+      open.className = "btn";
+      open.href = latest.key + "/" + ed.file;
+      open.textContent = "Open " + ed.label + " report";
+      btns.appendChild(open);
+      exists(latest.key + "/" + ed.pdf).then(function(ok){
+        if (!ok) return;
+        var pdf = document.createElement("a");
+        pdf.className = "btn alt";
+        pdf.href = latest.key + "/" + ed.pdf;
+        pdf.textContent = "Download PDF";
+        btns.appendChild(pdf);
+      });
+      card.appendChild(btns);
+      reportsEl.appendChild(card);
+    });
+  });
+})();
+</script>
+</body>
+</html>
